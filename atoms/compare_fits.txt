@@ -1,0 +1,45 @@
+82 of 102 densities increase somewhere with r; a sum of Gaussians with coefficients >= 0 never does.
+
+                                                          atoms with more than
+fit                                                         0.02    median  largest misplaced       negative
+current CP2K master: 8 Gaussians, optimised exponents         69    0.0607     4.326  Au all-electron     35
+pull request: 40 fitted, the first 18 used                     4    0.0012     0.086  Au all-electron      0
+
+coefficients >= 0, all fitted Gaussians used
+  weight 4 pi r^2 dr, 12 Gaussians up to 6.2 bohr^-2         100    1.4964    14.963  Au all-electron      0
+  weight 4 pi r^2 dr, 16 Gaussians up to 35.8 bohr^-2         97    1.4067     6.851  Au all-electron      0
+  weight 4 pi r^2 dr, 18 Gaussians up to 86 bohr^-2           96    1.4067     7.664  Au all-electron      0
+  weight 4 pi r^2 dr, 20 Gaussians up to 207 bohr^-2          96    1.3957     4.319  Cs all-electron      0
+  weight 4 pi r^2 dr, 24 Gaussians up to 1.19e+03 bohr^-2     92    1.3089     3.189  Au all-electron      0
+  weight 4 pi r^2 dr, 40 Gaussians up to 1.32e+06 bohr^-2     92    1.3089     3.148  Au all-electron      0
+  weight 4 pi r^4 dr, 12 Gaussians up to 6.2 bohr^-2         100    0.6942    11.957  Au all-electron      0
+  weight 4 pi r^4 dr, 16 Gaussians up to 35.8 bohr^-2         97    0.6414     4.355  Au all-electron      0
+  weight 4 pi r^4 dr, 18 Gaussians up to 86 bohr^-2           94    0.6167     2.241  Au all-electron      0
+  weight 4 pi r^4 dr, 20 Gaussians up to 207 bohr^-2          90    0.6167     1.654  Au all-electron      0
+  weight 4 pi r^4 dr, 24 Gaussians up to 1.19e+03 bohr^-2     90    0.6052     1.391  Rh                   0
+  weight 4 pi r^4 dr, 40 Gaussians up to 1.32e+06 bohr^-2     90    0.6052     1.391  Rh                   0
+
+coefficients of any sign, all fitted Gaussians used
+  weight 4 pi r^2 dr, 18 Gaussians up to 86 bohr^-2           18    0.0026   142.777  Au all-electron     61
+  weight 4 pi r^4 dr, 18 Gaussians up to 86 bohr^-2           13    0.0011     2.424  Au all-electron     59
+  weight 4 pi r^6 dr, 18 Gaussians up to 86 bohr^-2            8    0.0009     0.284  Au all-electron     54
+
+number of fitted Gaussians, the first 18 used
+  18 fitted, up to 86 bohr^-2                                 18    0.0026   142.777  Au all-electron     21
+  20 fitted, up to 2.1e+02 bohr^-2                            17    0.0021    88.969  Au all-electron      9
+  24 fitted, up to 1.2e+03 bohr^-2                            13    0.0017    53.651  Au all-electron      4
+  28 fitted, up to 6.9e+03 bohr^-2                            11    0.0014    15.376  Au all-electron      2
+  32 fitted, up to 4e+04 bohr^-2                               7    0.0013     2.867  Au all-electron      1
+  36 fitted, up to 2.3e+05 bohr^-2                             6    0.0012     0.502  Au all-electron      0
+  40 fitted, up to 1.3e+06 bohr^-2                             4    0.0012     0.086  Au all-electron      0
+
+number of used Gaussians, 40 fitted
+  12 used, up to 6.2 bohr^-2                                  73    0.0869     3.659  Pm                   0
+  14 used, up to 14.9 bohr^-2                                 35    0.0099     3.681  Lu                   0
+  16 used, up to 35.8 bohr^-2                                  4    0.0014     0.131  Au all-electron      0
+  17 used, up to 55.5 bohr^-2                                  4    0.0012     0.086  Au all-electron      1
+  18 used, up to 86 bohr^-2                                    4    0.0012     0.086  Au all-electron      0
+  19 used, up to 133 bohr^-2                                   4    0.0012     0.086  Au all-electron     49
+  20 used, up to 207 bohr^-2                                   4    0.0012     0.086  Au all-electron     82
+  22 used, up to 497 bohr^-2                                   4    0.0012     0.086  Au all-electron     83
+  24 used, up to 1.19e+03 bohr^-2                              4    0.0012     0.086  Au all-electron     83

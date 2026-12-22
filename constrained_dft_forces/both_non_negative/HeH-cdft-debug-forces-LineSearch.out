@@ -1,0 +1,480 @@
+
+ ================================== LINE SEARCH STARTED  ==================================
+ Evaluating optimal step size for optimizer using a maximum of    5 steps
+ Line search continues until best step size is found or max steps are reached
+
+ Initial step size: 1.000
+
+ Step size update factor: 0.500
+
+ Energy evaluation:          5, CDFT SCF iteration:          1
+ 
+ #####################################
+ ###  Line search step:          1 ###
+ #####################################
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00203789        -2.9919595162 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9919614113
+     2 OT CG       0.31E+00    0.0     0.00000098        -2.9919621185 -2.60E-06
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001094402       -0.0001094402
+  Core density on regular grids:                3.0004777121        0.0004777121
+  Total charge density on r-space grids:        1.0003682718
+  Total charge density g-space grids:           1.0003682718
+
+  Overlap energy of the core charge distribution:               0.00000012457283
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54399804998834
+  Hartree energy:                                               3.42150345528700
+  Exchange-correlation energy:                                 -0.90509106821260
+
+  Total energy:                                                -2.99196211850031
+
+  outer SCF iter =    1 RMS gradient =   0.98E-06 energy =         -2.9919621185
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999984385928
+  Deviation from target       :                                 -1.561E-05
+  Strength of constraint      :                             0.184819747095
+  ------------------------------------------------------------------------
+
+ ================================== LINE SEARCH COMPLETE ==================================
+
+ ================================== LINE SEARCH STARTED  ==================================
+ Evaluating optimal step size for optimizer using a maximum of    5 steps
+ Line search continues until best step size is found or max steps are reached
+
+ Initial step size: 1.000
+
+ Step size update factor: 0.500
+
+ Energy evaluation:          6, CDFT SCF iteration:          1
+ 
+ #####################################
+ ###  Line search step:          1 ###
+ #####################################
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00759921        -2.9907122010 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9907385437
+     2 OT CG       0.31E+00    0.0     0.00001396        -2.9907483013 -3.61E-05
+     - OT LS       0.31E-02    0.0                       -2.9907483013
+     3 OT CG       0.31E-02    0.0     0.00001396        -2.9907483013  4.44E-15
+     - OT LS       0.13E-01    0.0                       -2.9907483013
+     4 OT CG       0.13E-01    0.0     0.00001340        -2.9907483013 -9.57E-12
+     - OT LS       0.50E-01    0.0                       -2.9907483013
+     5 OT CG       0.50E-01    0.0     0.00001125        -2.9907483013 -3.31E-11
+     - OT LS       0.20E+00    0.0                       -2.9907483013
+     6 OT CG       0.20E+00    0.0     0.00000402        -2.9907483014 -6.88E-11
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:         -2.0001148767       -0.0001148767
+  Core density on regular grids:                3.0004942924        0.0004942924
+  Total charge density on r-space grids:        1.0003794157
+  Total charge density g-space grids:           1.0003794157
+
+  Overlap energy of the core charge distribution:               0.00000011491226
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54174866052920
+  Hartree energy:                                               3.42393763454676
+  Exchange-correlation energy:                                 -0.90406289344678
+
+  Total energy:                                                -2.99074830138251
+
+  outer SCF iter =    1 RMS gradient =   0.40E-05 energy =         -2.9907483014
+  outer SCF loop converged in   1 iterations or   11 steps
+
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999989260127
+  Deviation from target       :                                 -1.074E-05
+  Strength of constraint      :                             0.188417224215
+  ------------------------------------------------------------------------
+
+ ================================== LINE SEARCH COMPLETE ==================================
+
+ ================================== LINE SEARCH STARTED  ==================================
+ Evaluating optimal step size for optimizer using a maximum of    5 steps
+ Line search continues until best step size is found or max steps are reached
+
+ Initial step size: 1.000
+
+ Step size update factor: 0.500
+
+ Energy evaluation:          7, CDFT SCF iteration:          1
+ 
+ #####################################
+ ###  Line search step:          1 ###
+ #####################################
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.01220452        -2.9915385336 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9916064119
+     2 OT CG       0.31E+00    0.0     0.00003458        -2.9916315744 -9.30E-05
+     - OT LS       0.31E+00    0.0                       -2.9916315751
+     3 OT CG       0.31E+00    0.0     8.6962E-11        -2.9916315751 -7.51E-10
+
+  *** SCF run converged in     3 steps ***
+
+
+  Electronic density on regular grids:         -2.0001122389       -0.0001122389
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003735511
+  Total charge density g-space grids:           1.0003735511
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54370257926919
+  Hartree energy:                                               3.42195147228606
+  Exchange-correlation energy:                                 -0.90488194820436
+
+  Total energy:                                                -2.99163157512139
+
+  outer SCF iter =    1 RMS gradient =   0.87E-10 energy =         -2.9916315751
+  outer SCF loop converged in   1 iterations or    5 steps
+
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999816546500
+  Deviation from target       :                                 -1.835E-04
+  Strength of constraint      :                             0.185353618811
+  ------------------------------------------------------------------------
+
+ ================================== LINE SEARCH COMPLETE ==================================
+
+ ================================== LINE SEARCH STARTED  ==================================
+ Evaluating optimal step size for optimizer using a maximum of    5 steps
+ Line search continues until best step size is found or max steps are reached
+
+ Initial step size: 1.000
+
+ Step size update factor: 0.500
+
+ Energy evaluation:          8, CDFT SCF iteration:          1
+ 
+ #####################################
+ ###  Line search step:          1 ###
+ #####################################
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.01030647        -2.9913880507 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9914365557
+     2 OT CG       0.31E+00    0.0     0.00002587        -2.9914546469 -6.66E-05
+     - OT LS       0.31E-02    0.0                       -2.9914546469
+     3 OT CG       0.31E-02    0.0     0.00002588        -2.9914546469  1.78E-14
+     - OT LS       0.13E-01    0.0                       -2.9914546469
+     4 OT CG       0.13E-01    0.0     0.00002483        -2.9914546469 -3.29E-11
+     - OT LS       0.50E-01    0.0                       -2.9914546470
+     5 OT CG       0.50E-01    0.0     0.00002083        -2.9914546470 -1.14E-10
+     - OT LS       0.20E+00    0.0                       -2.9914546471
+     6 OT CG       0.20E+00    0.0     0.00000741        -2.9914546473 -2.36E-10
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:         -2.0001121647       -0.0001121647
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003736253
+  Total charge density g-space grids:           1.0003736253
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54316456425823
+  Hartree energy:                                               3.42244223275292
+  Exchange-correlation energy:                                 -0.90468426976723
+
+  Total energy:                                                -2.99145464728332
+
+  outer SCF iter =    1 RMS gradient =   0.74E-05 energy =         -2.9914546473
+  outer SCF loop converged in   1 iterations or   11 steps
+
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999959715419
+  Deviation from target       :                                 -4.028E-05
+  Strength of constraint      :                             0.186171103272
+  ------------------------------------------------------------------------
+
+ ================================== LINE SEARCH COMPLETE ==================================
+
+ ================================== LINE SEARCH STARTED  ==================================
+ Evaluating optimal step size for optimizer using a maximum of    5 steps
+ Line search continues until best step size is found or max steps are reached
+
+ Initial step size: 1.000
+
+ Step size update factor: 0.500
+
+ Energy evaluation:          9, CDFT SCF iteration:          1
+ 
+ #####################################
+ ###  Line search step:          1 ###
+ #####################################
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00462402        -2.9914414030 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9914511523
+     2 OT CG       0.31E+00    0.0     0.00000504        -2.9914547709 -1.34E-05
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001121642       -0.0001121642
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003736258
+  Total charge density g-space grids:           1.0003736258
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54316098855800
+  Hartree energy:                                               3.42244549660842
+  Exchange-correlation energy:                                 -0.90468295586508
+
+  Total energy:                                                -2.99145477089467
+
+  outer SCF iter =    1 RMS gradient =   0.50E-05 energy =         -2.9914547709
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999953670638
+  Deviation from target       :                                 -4.633E-05
+  Strength of constraint      :                             0.186177692870
+  ------------------------------------------------------------------------
+
+ ================================== LINE SEARCH COMPLETE ==================================
+
+ ================================== LINE SEARCH STARTED  ==================================
+ Evaluating optimal step size for optimizer using a maximum of    5 steps
+ Line search continues until best step size is found or max steps are reached
+
+ Initial step size: 1.000
+
+ Step size update factor: 0.500
+
+ Energy evaluation:         11, CDFT SCF iteration:          1
+ 
+ #####################################
+ ###  Line search step:          1 ###
+ #####################################
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00195813        -2.9915697330 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9915714823
+     2 OT CG       0.31E+00    0.0     0.00000092        -2.9915721323 -2.40E-06
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001122811       -0.0001122811
+  Core density on regular grids:                3.0004900943        0.0004900943
+  Total charge density on r-space grids:        1.0003778132
+  Total charge density g-space grids:           1.0003778132
+
+  Overlap energy of the core charge distribution:               0.00000011491226
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54356879412398
+  Hartree energy:                                               3.42195424883460
+  Exchange-correlation energy:                                 -0.90472669749308
+
+  Total energy:                                                -2.99157213230888
+
+  outer SCF iter =    1 RMS gradient =   0.92E-06 energy =         -2.9915721323
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             1.000006469228
+  Deviation from target       :                                  6.469E-06
+  Strength of constraint      :                             0.185750175947
+  ------------------------------------------------------------------------
+
+ ================================== LINE SEARCH COMPLETE ==================================

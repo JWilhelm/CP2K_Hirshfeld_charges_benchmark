@@ -1,0 +1,52 @@
+--- a/src/hirshfeld_methods.F
++++ b/src/hirshfeld_methods.F
+@@ -56,6 +56,8 @@
+                                               rho0_mpole_type
+    USE qs_rho_types,                    ONLY: qs_rho_get,&
+                                               qs_rho_type
++   USE qs_scf_subspace_math,            ONLY: simplex_qp_pairwise_stationary,&
++                                              simplex_quadratic_minimize
+    USE realspace_grid_types,            ONLY: realspace_grid_desc_type,&
+                                               realspace_grid_type,&
+                                               rs_grid_zero,&
+@@ -80,7 +82,6 @@
+    ! to one, but near the nucleus the weight of the atom is close to one.
+    INTEGER, PARAMETER, PRIVATE :: n_shape_gaussians = 18
+    ! This Gaussian (exponent 55 bohr^-2) makes the shape function positive at the nucleus, where the fit can be negative
+-   INTEGER, PARAMETER, PRIVATE :: nucleus_gaussian = 17
+ 
+    ! SELF_CONSISTENT T: the iterations end when the root mean square change of the weights N_A is below this number of
+    ! electrons
+@@ -204,9 +205,10 @@
+       REAL(KIND=dp), DIMENSION(:), OPTIONAL, POINTER     :: radii_list
+ 
+       CHARACTER(LEN=2)                                   :: esym
+-      INTEGER                                            :: igto, ikind, nkind
++      INTEGER                                            :: igto, ikind, jgto, nkind, status
+       LOGICAL                                            :: found
+       REAL(KIND=dp)                                      :: al, rco, zeff
++      REAL(KIND=dp), DIMENSION(n_shape_gaussians, n_fit_gaussians) :: overlap
+       REAL(KIND=dp), DIMENSION(:), POINTER               :: coef, zet
+       REAL(KIND=dp), DIMENSION(n_fit_gaussians, 2)       :: ppdens
+       TYPE(atomic_kind_type), POINTER                    :: atomic_kind
+@@ -273,9 +275,17 @@
+                                           optbasis=.FALSE., confine=.FALSE.)
+             ALLOCATE (zet(n_shape_gaussians), coef(n_shape_gaussians))
+             zet(:) = ppdens(1:n_shape_gaussians, 1)
+-            coef(:) = ppdens(1:n_shape_gaussians, 2)/zeff
+-            ! SUM(coef) is the value at the nucleus: change its sign if it is negative
+-            IF (SUM(coef) < 0.0_dp) coef(nucleus_gaussian) = coef(nucleus_gaussian) - 2.0_dp*SUM(coef)
++            ! non-negative least squares: coef*(pi/zet)**1.5 is the fraction of the electrons in each Gaussian
++            DO igto = 1, n_shape_gaussians
++               DO jgto = 1, n_fit_gaussians
++                  overlap(igto, jgto) = (ppdens(igto, 1)*ppdens(jgto, 1)/(pi*(ppdens(igto, 1) + ppdens(jgto, 1))))**1.5_dp &
++                                        *1.5_dp/(ppdens(igto, 1) + ppdens(jgto, 1))
++               END DO
++            END DO
++            CALL simplex_quadratic_minimize(overlap(:, 1:n_shape_gaussians), &
++                                            -MATMUL(overlap, ppdens(:, 2)*(pi/ppdens(:, 1))**1.5_dp)/zeff, coef, status=status)
++            CPASSERT(status == simplex_qp_pairwise_stationary)
++            coef(:) = coef*(zet/pi)**1.5_dp
+             hirshfeld_env%kind_shape_fn(ikind)%numexp = n_shape_gaussians
+             hirshfeld_env%kind_shape_fn(ikind)%zet => zet
+             hirshfeld_env%kind_shape_fn(ikind)%coef => coef
