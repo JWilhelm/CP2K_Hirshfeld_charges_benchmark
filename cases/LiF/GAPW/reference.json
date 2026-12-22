@@ -1,0 +1,91 @@
+{
+ "atoms": [
+  "Li",
+  "F"
+ ],
+ "electrons_on_the_grid": 9.999981466566737,
+ "mulliken_populations": [
+  2.266189,
+  7.733811
+ ],
+ "free_atom_ATOMIC_one_step": {
+  "charges": [
+   0.5797114020459877,
+   -0.5796928686127254
+  ]
+ },
+ "free_atom_MULLIKEN_one_step": {
+  "charges": [
+   0.6670556457435679,
+   -0.6670371123103083
+  ]
+ },
+ "free_atom_iterated": {
+  "charges": [
+   0.657769045874331,
+   -0.6577505124410674
+  ],
+  "iterations": 9,
+  "last_change": 2.6810608844130002e-08
+ },
+ "fitted_atom_ATOMIC_one_step": {
+  "charges": [
+   0.5738065884420749,
+   -0.5737880550088112
+  ]
+ },
+ "fitted_atom_MULLIKEN_one_step": {
+  "charges": [
+   0.662291476731216,
+   -0.6622729432979533
+  ]
+ },
+ "fitted_atom_iterated": {
+  "charges": [
+   0.6522091240503101,
+   -0.6521905906170469
+  ],
+  "iterations": 9,
+  "last_change": 2.9144524127389104e-08
+ },
+ "gaussian_bohr_ATOMIC_one_step": {
+  "charges": [
+   1.449485674164126,
+   -1.4494671407308637
+  ]
+ },
+ "gaussian_bohr_MULLIKEN_one_step": {
+  "charges": [
+   1.7669986814917982,
+   -1.7669801480585363
+  ]
+ },
+ "gaussian_bohr_iterated": {
+  "charges": [
+   2.928449316254822,
+   -2.928430782821561
+  ],
+  "iterations": 60,
+  "last_change": 9.408752710271528e-08
+ },
+ "gaussian_number_ATOMIC_one_step": {
+  "charges": [
+   0.3464797024365729,
+   -0.34646116636643765
+  ]
+ },
+ "gaussian_number_MULLIKEN_one_step": {
+  "charges": [
+   0.4453300465177259,
+   -0.4453115102129308
+  ]
+ },
+ "gaussian_number_iterated": {
+  "charges": [
+   0.39976306464457156,
+   -0.3997445284739367
+  ],
+  "iterations": 9,
+  "last_change": 3.667368231319301e-08
+ }
+}

@@ -1,0 +1,16 @@
+GAPW  Q_A of O H H ghost: [0.0827 0.0156 0.0156 0.    ]
+  full density, no ghost atom (= reference)                                                    O  -1.429  H  0.715  ghost  -0.000
+  full density, with ghost atom                                                                O  -1.421  H  0.714  ghost  -0.008
+  soft density + Q_A in every iteration, no ghost atom (= rule of the pull request)            O  -1.415  H  0.710  ghost  -0.000
+  soft density + Q_A in every iteration, with ghost atom                                       O  -1.407  H  0.709  ghost  -0.008
+  soft density iterated, Q_A added at the end, with ghost atom (= rule of the current master)  O  -1.421  H  0.716  ghost  -0.008
+  printed by current_master                                                                    O  -1.415  H  0.714  ghost  -0.008
+  printed by both                                                                              O  -1.415  H  0.710  ghost  -0.000
+GAPW_all_electron  Q_A of O H H ghost: [ 1.9249  0.0112  0.0112 -0.    ]
+  full density, no ghost atom (= reference)                                                    O  -1.511  H  0.755  ghost  -0.000
+  full density, with ghost atom                                                                O  -1.502  H  0.755  ghost  -0.008
+  soft density + Q_A in every iteration, no ghost atom (= rule of the pull request)            O  -1.499  H  0.751  ghost  -0.000
+  soft density + Q_A in every iteration, with ghost atom                                       O  -1.490  H  0.751  ghost  -0.008
+  soft density iterated, Q_A added at the end, with ghost atom (= rule of the current master)  O  -1.429  H  0.721  ghost  -0.010
+  printed by current_master                                                                    O  -1.424  H  0.718  ghost  -0.010
+  printed by both                                                                              O  -1.499  H  0.750  ghost   0.000

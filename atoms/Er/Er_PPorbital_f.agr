@@ -1,0 +1,691 @@
+# CP2K Grace file
+#
+@version 50125
+@page size 792, 612
+@page scroll 5%
+@page inout 5%
+@link page off
+@map font 0 to "Times-Roman", "Times-Roman"
+@map font 1 to "Times-Italic", "Times-Italic"
+@map font 2 to "Times-Bold", "Times-Bold"
+@map font 3 to "Times-BoldItalic", "Times-BoldItalic"
+@map font 4 to "Helvetica", "Helvetica"
+@map font 5 to "Helvetica-Oblique", "Helvetica-Oblique"
+@map font 6 to "Helvetica-Bold", "Helvetica-Bold"
+@map font 7 to "Helvetica-BoldOblique", "Helvetica-BoldOblique"
+@map font 8 to "Courier", "Courier"
+@map font 9 to "Courier-Oblique", "Courier-Oblique"
+@map font 10 to "Courier-Bold", "Courier-Bold"
+@map font 11 to "Courier-BoldOblique", "Courier-BoldOblique"
+@map font 12 to "Symbol", "Symbol"
+@map font 13 to "ZapfDingbats", "ZapfDingbats"
+@map color 0 to (255, 255, 255), "white"
+@map color 1 to (0, 0, 0), "black"
+@map color 2 to (255, 0, 0), "red"
+@map color 3 to (0, 255, 0), "green"
+@map color 4 to (0, 0, 255), "blue"
+@map color 5 to (255, 255, 0), "yellow"
+@map color 6 to (188, 143, 143), "brown"
+@map color 7 to (220, 220, 220), "grey"
+@map color 8 to (148, 0, 211), "violet"
+@map color 9 to (0, 255, 255), "cyan"
+@map color 10 to (255, 0, 255), "magenta"
+@map color 11 to (255, 165, 0), "orange"
+@map color 12 to (114, 33, 188), "indigo"
+@map color 13 to (103, 7, 72), "maroon"
+@map color 14 to (64, 224, 208), "turquoise"
+@map color 15 to (0, 139, 0), "green4"
+@reference date 0
+@date wrap off
+@date wrap year 1950
+@default linewidth 1.0
+@default linestyle 1
+@default color 1
+@default pattern 1
+@default font 0
+@default char size 1.000000
+@default symbol size 1.000000
+@default sformat "%.8g"
+@background color 0
+@page background fill on
+@timestamp off
+@timestamp 0.03, 0.03
+@timestamp color 1
+@timestamp rot 0
+@timestamp font 0
+@timestamp char size 1.000000
+@timestamp def 2026-12-22 16:13:05
+@r0 off
+@link r0 to g0
+@r0 type above
+@r0 linestyle 1
+@r0 linewidth 1.0
+@r0 color 1
+@r0 line 0, 0, 0, 0
+@r1 off
+@link r1 to g0
+@r1 type above
+@r1 linestyle 1
+@r1 linewidth 1.0
+@r1 color 1
+@r1 line 0, 0, 0, 0
+@r2 off
+@link r2 to g0
+@r2 type above
+@r2 linestyle 1
+@r2 linewidth 1.0
+@r2 color 1
+@r2 line 0, 0, 0, 0
+@r3 off
+@link r3 to g0
+@r3 type above
+@r3 linestyle 1
+@r3 linewidth 1.0
+@r3 color 1
+@r3 line 0, 0, 0, 0
+@g0 on
+@g0 hidden false
+@g0 type XY
+@g0 stacked false
+@g0 bar hgap 0.000000
+@g0 fixedpoint off
+@g0 fixedpoint type 0
+@g0 fixedpoint xy 0.000000, 0.000000
+@g0 fixedpoint format general general
+@g0 fixedpoint prec 6, 6
+@with g0
+@    world      0.0,    -2.6,    15.0,     0.5
+@    stack world 0, 0, 0, 0
+@    znorm 1
+@    view 0.150000, 0.150000, 1.150000, 0.850000
+@    title "PP Radial Wavefunction"
+@    title font 0
+@    title size 1.500000
+@    title color 1
+@    subtitle "f-Quantum Number"
+@    title font 0
+@    title size 1.000000
+@    title color 1
+@    xaxes scale Normal
+@    yaxes scale Normal
+@    xaxes invert off
+@    yaxes invert off
+@    xaxis  on
+@    xaxis  type zero false
+@    xaxis  offset 0.000000 , 0.000000
+@    xaxis  bar on
+@    xaxis  bar color 1
+@    xaxis  bar linestyle 1
+@    xaxis  bar linewidth 1.0
+@    xaxis  label "Radius [Bohr]"
+@    xaxis  label layout para
+@    xaxis  label place auto
+@    xaxis  label char size 1.480000
+@    xaxis  label font 0
+@    xaxis  label color 1
+@    xaxis  label place normal
+@    xaxis  tick on
+@    xaxis  tick major 2
+@    xaxis  tick minor ticks 1
+@    xaxis  tick default 6
+@    xaxis  tick place rounded true
+@    xaxis  tick in
+@    xaxis  tick major size 1.000000
+@    xaxis  tick major color 1
+@    xaxis  tick major linewidth 3.0
+@    xaxis  tick major linestyle 1
+@    xaxis  tick major grid off
+@    xaxis  tick minor color 1
+@    xaxis  tick minor linewidth 3.0
+@    xaxis  tick minor linestyle 1
+@    xaxis  tick minor grid off
+@    xaxis  tick minor size 0.500000
+@    xaxis  ticklabel on
+@    xaxis  ticklabel format general
+@    xaxis  ticklabel prec 5
+@    xaxis  ticklabel formula ""
+@    xaxis  ticklabel append ""
+@    xaxis  ticklabel prepend ""
+@    xaxis  ticklabel angle 0
+@    xaxis  ticklabel skip 0
+@    xaxis  ticklabel stagger 0
+@    xaxis  ticklabel place normal
+@    xaxis  ticklabel offset auto
+@    xaxis  ticklabel offset 0.000000 , 0.010000
+@    xaxis  ticklabel start type auto
+@    xaxis  ticklabel start 0.000000
+@    xaxis  ticklabel stop type auto
+@    xaxis  ticklabel stop 0.000000
+@    xaxis  ticklabel char size 1.480000
+@    xaxis  ticklabel font 0
+@    xaxis  ticklabel color 1
+@    xaxis  tick place both
+@    xaxis  tick spec type none
+@    yaxis  on
+@    yaxis  type zero false
+@    yaxis  offset 0.000000 , 0.000000
+@    yaxis  bar on
+@    yaxis  bar color 1
+@    yaxis  bar linestyle 1
+@    yaxis  bar linewidth 1.0
+@    yaxis  label ""
+@    yaxis  label layout para
+@    yaxis  label place auto
+@    yaxis  label char size 1.000000
+@    yaxis  label font 0
+@    yaxis  label color 1
+@    yaxis  label place normal
+@    yaxis  tick on
+@    yaxis  tick major 0.5
+@    yaxis  tick minor ticks 1
+@    yaxis  tick default 6
+@    yaxis  tick place rounded true
+@    yaxis  tick in
+@    yaxis  tick major size 1.480000
+@    yaxis  tick major color 1
+@    yaxis  tick major linewidth 3.0
+@    yaxis  tick major linestyle 1
+@    yaxis  tick major grid off
+@    yaxis  tick minor color 1
+@    yaxis  tick minor linewidth 3.0
+@    yaxis  tick minor linestyle 1
+@    yaxis  tick minor grid off
+@    yaxis  tick minor size 0.500000
+@    yaxis  ticklabel on
+@    yaxis  ticklabel format general
+@    yaxis  ticklabel prec 5
+@    yaxis  ticklabel formula ""
+@    yaxis  ticklabel append ""
+@    yaxis  ticklabel prepend ""
+@    yaxis  ticklabel angle 0
+@    yaxis  ticklabel skip 0
+@    yaxis  ticklabel stagger 0
+@    yaxis  ticklabel place normal
+@    yaxis  ticklabel offset auto
+@    yaxis  ticklabel offset 0.000000 , 0.010000
+@    yaxis  ticklabel start type auto
+@    yaxis  ticklabel start 0.000000
+@    yaxis  ticklabel stop type auto
+@    yaxis  ticklabel stop 0.000000
+@    yaxis  ticklabel char size 1.480000
+@    yaxis  ticklabel font 0
+@    yaxis  ticklabel color 1
+@    yaxis  tick place both
+@    yaxis  tick spec type none
+@    altxaxis  off
+@    altyaxis  off
+@    legend on
+@    legend loctype view
+@    legend 0.8, 0.4
+@    legend box color 1
+@    legend box pattern 1
+@    legend box linewidth 2.0
+@    legend box linestyle 1
+@    legend box fill color 0
+@    legend box fill pattern 1
+@    legend font 0
+@    legend char size 1.000000
+@    legend color 1
+@    legend length 4
+@    legend vgap 1
+@    legend hgap 1
+@    legend invert false
+@    frame type 0
+@    frame linestyle 1
+@    frame linewidth 3.0
+@    frame color 1
+@    frame pattern 1
+@    frame background color 0
+@    frame background pattern 0
+@    s0 hidden false
+@    s0 type xy
+@    s0 symbol 0 
+@    s0 symbol size 1.000000
+@    s0 symbol color 1
+@    s0 symbol pattern 1
+@    s0 symbol fill color 1
+@    s0 symbol fill pattern 0
+@    s0 symbol linewidth 1.0
+@    s0 symbol linestyle 1
+@    s0 symbol char 65 
+@    s0 symbol char font 0
+@    s0 symbol skip 0
+@    s0 line type 1
+@    s0 line linestyle 1
+@    s0 line linewidth 2.5
+@    s0 line color 1
+@    s0 line pattern 1
+@    s0 baseline type 0
+@    s0 baseline off
+@    s0 dropline off
+@    s0 fill type 0
+@    s0 fill rule 0
+@    s0 fill color 1
+@    s0 fill pattern 1
+@    s0 avalue off
+@    s0 avalue type 2
+@    s0 avalue char size 1.000000
+@    s0 avalue font 0
+@    s0 avalue color 1
+@    s0 avalue rot 0
+@    s0 avalue format general
+@    s0 avalue prec 3
+@    s0 avalue prepend ""
+@    s0 avalue append ""
+@    s0 avalue offset 0.000000 , 0.000000
+@    s0 errorbar on
+@    s0 errorbar place both
+@    s0 errorbar color 1
+@    s0 errorbar pattern 1
+@    s0 errorbar size 1.000000
+@    s0 errorbar linewidth 1.0
+@    s0 errorbar linestyle 1
+@    s0 errorbar riser linewidth 1.0
+@    s0 errorbar riser linestyle 1
+@    s0 errorbar riser clip off
+@    s0 errorbar riser clip length 0.100000
+@    s0 comment "Cols 1:2"
+@    s0 legend  "WFN 1"
+@@target
+@type xy
+      37.53824        -0.4687717-131
+      32.53837        -0.5637161E-98
+      29.61377        -0.7701201E-81
+      27.53887        -0.1124715E-69
+      25.92961        -0.1387154E-61
+      24.61490        -0.2418576E-55
+      23.50349        -0.2517548E-50
+      22.54090        -0.3586359E-46
+      21.69199        -0.1174348E-42
+      20.93277        -0.1247184E-39
+      20.24614        -0.5457948E-37
+      19.61946        -0.1169750E-34
+      19.04313        -0.1395920E-32
+      18.50969        -0.1022803E-30
+      18.01323        -0.4964956E-29
+      17.54899        -0.1695838E-27
+      17.11307        -0.4277900E-26
+      16.70224        -0.8290802E-25
+      16.31378        -0.1275329E-23
+      15.94543        -0.1599904E-22
+      15.59521        -0.1674677E-21
+      15.26145        -0.1491251E-20
+      14.94270        -0.1148556E-19
+      14.63768        -0.7761314E-19
+      14.34528        -0.4658795E-18
+      14.06451        -0.2511030E-17
+      13.79451        -0.1226807E-16
+      13.53449        -0.5478530E-16
+      13.28376        -0.2252764E-15
+      13.04170        -0.8585703E-15
+      12.80775        -0.3050581E-14
+      12.58139        -0.1015802E-13
+      12.36216        -0.3184914E-13
+      12.14964        -0.9442575E-13
+      11.94346        -0.2657375E-12
+      11.74324        -0.7123533E-12
+      11.54868        -0.1824703E-11
+      11.35947        -0.4479153E-11
+      11.17535        -0.1056456E-10
+      10.99605        -0.2399978E-10
+      10.82135        -0.5262922E-10
+      10.65103        -0.1116339E-09
+      10.48488        -0.2294730E-09
+      10.32272        -0.4579178E-09
+      10.16437        -0.8885088E-09
+      10.00967        -0.1678808E-08
+      9.858458        -0.3093185E-08
+      9.710600        -0.5564606E-08
+      9.565959        -0.9786029E-08
+      9.424407        -0.1684251E-07
+      9.285826        -0.2839802E-07
+      9.150104        -0.4695408E-07
+      9.017134        -0.7620069E-07
+      8.886818        -0.1214832E-06
+      8.759060        -0.1904117E-06
+      8.633773        -0.2936425E-06
+      8.510870        -0.4458613E-06
+      8.390273        -0.6670008E-06
+      8.271905        -0.9837210E-06
+      8.155695        -0.1431181E-05
+      8.041573        -0.2055120E-05
+      7.929475        -0.2914276E-05
+      7.819339        -0.4083124E-05
+      7.711105        -0.5654953E-05
+      7.604717        -0.7745251E-05
+      7.500122        -0.1049536E-04
+      7.397268        -0.1407638E-04
+      7.296106        -0.1869319E-04
+      7.196588        -0.2458859E-04
+      7.098671        -0.3204742E-04
+      7.002312        -0.4140056E-04
+      6.907468        -0.5302865E-04
+      6.814101        -0.6736545E-04
+      6.722172        -0.8490079E-04
+      6.631646        -0.1061827E-03
+      6.542487        -0.1318192E-03
+      6.454662        -0.1624784E-03
+      6.368139        -0.1988888E-03
+      6.282887        -0.2418378E-03
+      6.198876        -0.2921690E-03
+      6.116077        -0.3507793E-03
+      6.034462        -0.4186138E-03
+      5.954006        -0.4966609E-03
+      5.874681        -0.5859452E-03
+      5.796465        -0.6875209E-03
+      5.719331        -0.8024628E-03
+      5.643258        -0.9318590E-03
+      5.568224        -0.1076801E-02
+      5.494206        -0.1238375E-02
+      5.421184        -0.1417652E-02
+      5.349137        -0.1615683E-02
+      5.278047        -0.1833483E-02
+      5.207894        -0.2072031E-02
+      5.138661        -0.2332258E-02
+      5.070329        -0.2615044E-02
+      5.002881        -0.2921209E-02
+      4.936302        -0.3251512E-02
+      4.870574        -0.3606649E-02
+      4.805683        -0.3987246E-02
+      4.741612        -0.4393863E-02
+      4.678349        -0.4826993E-02
+      4.615878        -0.5287060E-02
+      4.554185        -0.5774426E-02
+      4.493257        -0.6289391E-02
+      4.433082        -0.6832197E-02
+      4.373646        -0.7403032E-02
+      4.314937        -0.8002041E-02
+      4.256944        -0.8629324E-02
+      4.199654        -0.9284950E-02
+      4.143056        -0.9968964E-02
+      4.087140        -0.1068139E-01
+      4.031894        -0.1142227E-01
+      3.977309        -0.1219163E-01
+      3.923374        -0.1298953E-01
+      3.870079        -0.1381610E-01
+      3.817414        -0.1467149E-01
+      3.765371        -0.1555597E-01
+      3.713940        -0.1646990E-01
+      3.663112        -0.1741380E-01
+      3.612879        -0.1838833E-01
+      3.563231        -0.1939438E-01
+      3.514161        -0.2043305E-01
+      3.465661        -0.2150569E-01
+      3.417723        -0.2261397E-01
+      3.370339        -0.2375988E-01
+      3.323502        -0.2494575E-01
+      3.277204        -0.2617430E-01
+      3.231438        -0.2744865E-01
+      3.186197        -0.2877232E-01
+      3.141475        -0.3014925E-01
+      3.097264        -0.3158383E-01
+      3.053559        -0.3308081E-01
+      3.010352        -0.3464537E-01
+      2.967638        -0.3628307E-01
+      2.925410        -0.3799978E-01
+      2.883663        -0.3980169E-01
+      2.842391        -0.4169525E-01
+      2.801587        -0.4368709E-01
+      2.761247        -0.4578403E-01
+      2.721365        -0.4799298E-01
+      2.681935        -0.5032089E-01
+      2.642952        -0.5277475E-01
+      2.604412        -0.5536148E-01
+      2.566309        -0.5808796E-01
+      2.528638        -0.6096094E-01
+      2.491394        -0.6398708E-01
+      2.454573        -0.6717291E-01
+      2.418169        -0.7052483E-01
+      2.382179        -0.7404913E-01
+      2.346598        -0.7775198E-01
+      2.311422        -0.8163948E-01
+      2.276646        -0.8571768E-01
+      2.242265        -0.8999258E-01
+      2.208277        -0.9447016E-01
+      2.174676        -0.9915645E-01
+      2.141459        -0.1040575    
+      2.108622        -0.1091795    
+      2.076161        -0.1145286    
+      2.044072        -0.1201112    
+      2.012352        -0.1259339    
+      1.980996        -0.1320035    
+      1.950002        -0.1383270    
+      1.919366        -0.1449121    
+      1.889084        -0.1517669    
+      1.859152        -0.1589001    
+      1.829569        -0.1663214    
+      1.800329        -0.1740416    
+      1.771431        -0.1820731    
+      1.742870        -0.1904296    
+      1.714644        -0.1991270    
+      1.686749        -0.2081834    
+      1.659183        -0.2176194    
+      1.631942        -0.2274585    
+      1.605024        -0.2377271    
+      1.578426        -0.2484546    
+      1.552144        -0.2596740    
+      1.526177        -0.2714213    
+      1.500520        -0.2837354    
+      1.475172        -0.2966585    
+      1.450130        -0.3102353    
+      1.425391        -0.3245128    
+      1.400952        -0.3395401    
+      1.376811        -0.3553679    
+      1.352966        -0.3720483    
+      1.329413        -0.3896343    
+      1.306150        -0.4081801    
+      1.283175        -0.4277404    
+      1.260486        -0.4483708    
+      1.238079        -0.4701281    
+      1.215953        -0.4930703    
+      1.194106        -0.5172570    
+      1.172534        -0.5427497    
+      1.151236        -0.5696123    
+      1.130210        -0.5979107    
+      1.109452        -0.6277130    
+      1.088962        -0.6590892    
+      1.068736        -0.6921096    
+      1.048773        -0.7268440    
+      1.029070        -0.7633596    
+      1.009626        -0.8017183    
+     0.9904379        -0.8419736    
+     0.9715040        -0.8841673    
+     0.9528222        -0.9283252    
+     0.9343905        -0.9744528    
+     0.9162069         -1.022531    
+     0.8982693         -1.072512    
+     0.8805757         -1.124314    
+     0.8631243         -1.177819    
+     0.8459130         -1.232870    
+     0.8289399         -1.289267    
+     0.8122031         -1.346766    
+     0.7957007         -1.405083    
+     0.7794308         -1.463891    
+     0.7633915         -1.522822    
+     0.7475810         -1.581475    
+     0.7319974         -1.639419    
+     0.7166388         -1.696198    
+     0.7015035         -1.751340    
+     0.6865896         -1.804362    
+     0.6718954         -1.854783    
+     0.6574189         -1.902129    
+     0.6431585         -1.945941    
+     0.6291124         -1.985787    
+     0.6152787         -2.021268    
+     0.6016558         -2.052023    
+     0.5882419         -2.077742    
+     0.5750352         -2.098162    
+     0.5620341         -2.113080    
+     0.5492367         -2.122350    
+     0.5366414         -2.125889    
+     0.5242465         -2.123673    
+     0.5120502         -2.115740    
+     0.5000509         -2.102184    
+     0.4882468         -2.083157    
+     0.4766362         -2.058858    
+     0.4652176         -2.029534    
+     0.4539891         -1.995472    
+     0.4429492         -1.956993    
+     0.4320960         -1.914446    
+     0.4214281         -1.868200    
+     0.4109436         -1.818641    
+     0.4006410         -1.766163    
+     0.3905185         -1.711162    
+     0.3805745         -1.654035    
+     0.3708074         -1.595170    
+     0.3612155         -1.534946    
+     0.3517971         -1.473726    
+     0.3425506         -1.411857    
+     0.3334743         -1.349669    
+     0.3245666         -1.287470    
+     0.3158259         -1.225547    
+     0.3072504         -1.164167    
+     0.2988385         -1.103573    
+     0.2905886         -1.043987    
+     0.2824990        -0.9856112    
+     0.2745681        -0.9286261    
+     0.2667943        -0.8731917    
+     0.2591757        -0.8194485    
+     0.2517110        -0.7675175    
+     0.2443982        -0.7175008    
+     0.2372359        -0.6694817    
+     0.2302224        -0.6235249    
+     0.2233560        -0.5796774    
+     0.2166350        -0.5379685    
+     0.2100577        -0.4984100    
+     0.2036227        -0.4609979    
+     0.1973281        -0.4257123    
+     0.1911723        -0.3925191    
+     0.1851536        -0.3613713    
+     0.1792704        -0.3322105    
+     0.1735211        -0.3049686    
+     0.1679038        -0.2795699    
+     0.1624171        -0.2559325    
+     0.1570592        -0.2339708    
+     0.1518284        -0.2135969    
+     0.1467230        -0.1947223    
+     0.1417415        -0.1772591    
+     0.1368820        -0.1611218    
+     0.1321430        -0.1462273    
+     0.1275228        -0.1324962    
+     0.1230196        -0.1198531    
+     0.1186319        -0.1082266    
+     0.1143579        -0.9754942E-01
+     0.1101959        -0.8775849E-01
+     0.1061443        -0.7879447E-01
+     0.1022014        -0.7060163E-01
+     0.9836548E-01    -0.6312753E-01
+     0.9463490E-01    -0.5632275E-01
+     0.9100798E-01    -0.5014057E-01
+     0.8748303E-01    -0.4453673E-01
+     0.8405838E-01    -0.3946922E-01
+     0.8073235E-01    -0.3489811E-01
+     0.7750327E-01    -0.3078538E-01
+     0.7436947E-01    -0.2709485E-01
+     0.7132928E-01    -0.2379212E-01
+     0.6838104E-01    -0.2084452E-01
+     0.6552307E-01    -0.1822111E-01
+     0.6275371E-01    -0.1589267E-01
+     0.6007132E-01    -0.1383169E-01
+     0.5747424E-01    -0.1201238E-01
+     0.5496081E-01    -0.1041069E-01
+     0.5252939E-01    -0.9004268E-02
+     0.5017835E-01    -0.7772448E-02
+     0.4790604E-01    -0.6696221E-02
+     0.4571084E-01    -0.5758182E-02
+     0.4359113E-01    -0.4942476E-02
+     0.4154528E-01    -0.4234727E-02
+     0.3957170E-01    -0.3621961E-02
+     0.3766877E-01    -0.3092521E-02
+     0.3583491E-01    -0.2635982E-02
+     0.3406853E-01    -0.2243054E-02
+     0.3236805E-01    -0.1905497E-02
+     0.3073191E-01    -0.1616024E-02
+     0.2915855E-01    -0.1368215E-02
+     0.2764642E-01    -0.1156433E-02
+     0.2619398E-01    -0.9757430E-03
+     0.2479971E-01    -0.8218342E-03
+     0.2346210E-01    -0.6909535E-03
+     0.2217964E-01    -0.5798399E-03
+     0.2095085E-01    -0.4856662E-03
+     0.1977424E-01    -0.4059861E-03
+     0.1864837E-01    -0.3386868E-03
+     0.1757178E-01    -0.2819468E-03
+     0.1654303E-01    -0.2341984E-03
+     0.1556072E-01    -0.1940941E-03
+     0.1462344E-01    -0.1604777E-03
+     0.1372979E-01    -0.1323582E-03
+     0.1287843E-01    -0.1088881E-03
+     0.1206798E-01    -0.8934300E-04
+     0.1129713E-01    -0.7310503E-04
+     0.1056454E-01    -0.5964792E-04
+     0.9868931E-02    -0.4852418E-04
+     0.9209016E-02    -0.3935392E-04
+     0.8583538E-02    -0.3181525E-04
+     0.7991256E-02    -0.2563596E-04
+     0.7430952E-02    -0.2058631E-04
+     0.6901428E-02    -0.1647283E-04
+     0.6401505E-02    -0.1313298E-04
+     0.5930030E-02    -0.1043053E-04
+     0.5485866E-02    -0.8251589E-05
+     0.5067903E-02    -0.6501234E-05
+     0.4675051E-02    -0.5100548E-05
+     0.4306244E-02    -0.3984135E-05
+     0.3960439E-02    -0.3097976E-05
+     0.3636614E-02    -0.2397598E-05
+     0.3333775E-02    -0.1846515E-05
+     0.3050949E-02    -0.1414908E-05
+     0.2787187E-02    -0.1078497E-05
+     0.2541566E-02    -0.8175928E-06
+     0.2313185E-02    -0.6162973E-06
+     0.2101171E-02    -0.4618286E-06
+     0.1904674E-02    -0.3439581E-06
+     0.1722868E-02    -0.2545395E-06
+     0.1554953E-02    -0.1871173E-06
+     0.1400153E-02    -0.1366025E-06
+     0.1257720E-02    -0.9900532E-07
+     0.1126928E-02    -0.7121539E-07
+     0.1007076E-02    -0.5082247E-07
+     0.8974911E-03    -0.3597037E-07
+     0.7975217E-03    -0.2523891E-07
+     0.7065430E-03    -0.1754889E-07
+     0.6239544E-03    -0.1208607E-07
+     0.5491801E-03    -0.8240717E-08
+     0.4816682E-03    -0.5559811E-08
+     0.4208914E-03    -0.3709561E-08
+     0.3663460E-03    -0.2446154E-08
+     0.3175520E-03    -0.1593132E-08
+     0.2740529E-03    -0.1024021E-08
+     0.2354151E-03    -0.6490936E-09
+     0.2012278E-03    -0.4053844E-09
+     0.1711023E-03    -0.2492127E-09
+     0.1446722E-03    -0.1506457E-09
+     0.1215921E-03    -0.8943715E-10
+     0.1015382E-03    -0.5208227E-10
+     0.8420695E-04    -0.2970603E-10
+     0.6931490E-04    -0.1656840E-10
+     0.5659825E-04    -0.9020067E-11
+     0.4581220E-04    -0.4783481E-11
+     0.3673038E-04    -0.2465339E-11
+     0.2914428E-04    -0.1231573E-11
+     0.2286264E-04    -0.5945380E-12
+     0.1771082E-04    -0.2763865E-12
+     0.1353014E-04    -0.1232275E-12
+     0.1017720E-04    -0.5244275E-13
+     0.7523193E-05    -0.2118395E-13
+     0.5453205E-05    -0.8067814E-14
+     0.3865482E-05    -0.2873500E-14
+     0.2670686E-05    -0.9476953E-15
+     0.1791140E-05    -0.2858833E-15
+     0.1160055E-05    -0.7766691E-16
+     0.7207450E-06    -0.1862710E-16
+     0.4258291E-06    -0.3841549E-17
+     0.2364223E-06    -0.6574547E-18
+     0.1213163E-06    -0.8882962E-19
+     0.5615006E-07    -0.8807466E-20
+     0.2257270E-07    -0.5722044E-21
+     0.7398570E-08    -0.2014854E-22
+     0.1756074E-08    -0.2694196E-24
+     0.2312864E-09    -0.6155321E-27
+     0.7228334E-11    -0.1878949E-31
+&

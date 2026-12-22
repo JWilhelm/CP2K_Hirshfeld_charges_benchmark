@@ -1,0 +1,2743 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 17:56:45.238
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login4
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3694410
+  **** **  *******  **  PROGRAM STARTED IN /scratch/benchmark
+                                           /hir
+                                           shfeld_charges/constrained_dft_forces
+                                           /current_master
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   45d27ec517
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 13:21:41
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/benchmark
+ CP2K|                        02_common_runs_speed/cp2k_master_45d27ec_build
+ CP2K| Program executable     /scratch/benchmark
+ CP2K|                        02_common_runs_speed/cp2k_master_45d27ec_build/bin
+ CP2K|                        /cp2k.psmp
+ CP2K| Data directory path    /scratch/benchmark
+ CP2K|                        02_common_runs_speed/cp2k_master_45d27ec/data
+ CP2K| Input file name                                 HeH-cdft-debug-forces.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                            HeH.xyz
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                      HeH-cdft-debug-forces
+ GLOBAL| Run type                                                          DEBUG
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526933628     526933628     526933628     526933628
+ MEMORY| MemFree             111094584     111094584     111094584     111094584
+ MEMORY| Buffers                   564           564           564           564
+ MEMORY| Cached               57455968      57455968      57455968      57455968
+ MEMORY| Slab                 35421604      35421604      35421604      35421604
+ MEMORY| SReclaimable         29469184      29469184      29469184      29469184
+ MEMORY| MemLikelyFree       187887020     187887020     187887020     187887020
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+ CELL| Volume [angstrom^3]:                                           216.000000
+ CELL| Vector a [angstrom]:       6.000     0.000     0.000   |a| =     6.000000
+ CELL| Vector b [angstrom]:       0.000     6.000     0.000   |b| =     6.000000
+ CELL| Vector c [angstrom]:       0.000     0.000     6.000   |c| =     6.000000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                       216.000000
+ CELL_REF| Vector a [angstrom     6.000     0.000     0.000   |a| =     6.000000
+ CELL_REF| Vector b [angstrom     0.000     6.000     0.000   |b| =     6.000000
+ CELL_REF| Vector c [angstrom     0.000     0.000     6.000   |c| =     6.000000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                       XYZ
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+ DFT| Spin unrestricted (spin-polarized) Kohn-Sham calculation               UKS
+ DFT| Multiplicity                                                             1
+ DFT| Number of spin states                                                    2
+ DFT| Charge                                                                   1
+ DFT| Self-interaction correction (SIC)                                       NO
+ DFT| Cutoffs: density                                              1.000000E-10
+ DFT|          gradient                                             1.000000E-10
+ DFT|          tau                                                  1.000000E-10
+ DFT|          cutoff_smoothing_range                               0.000000E+00
+ DFT| XC density smoothing                                                  NONE
+ DFT| XC derivatives                                                     SPLINE2
+
+ FUNCTIONAL| PBE:
+ FUNCTIONAL| J.P.Perdew, K.Burke, M.Ernzerhof, Phys. Rev. Letter, vol. 77, n 18,
+ FUNCTIONAL|  pp. 3865-3868, (1996) {spin polarized}                            
+
+
+ QS| Method:                                                                 GPW
+ QS| Density plane wave grid type                        NON-SPHERICAL FULLSPACE
+ QS| Number of grid levels:                                                    5
+ QS| Density cutoff [a.u.]:                                                 50.0
+ QS| Multi grid cutoff [a.u.]: 1) grid level                                50.0
+ QS|                           2) grid level                                16.7
+ QS|                           3) grid level                                 5.6
+ QS|                           4) grid level                                 1.9
+ QS|                           5) grid level                                 0.6
+ QS| Grid level progression factor:                                          3.0
+ QS| Relative density cutoff [a.u.]:                                        20.0
+ QS| Interaction thresholds: eps_pgf_orb:                                1.0E-06
+ QS|                         eps_filter_matrix:                          0.0E+00
+ QS|                         eps_core_charge:                            1.0E-14
+ QS|                         eps_rho_gspace:                             1.0E-12
+ QS|                         eps_rho_rspace:                             1.0E-12
+ QS|                         eps_gvg_rspace:                             1.0E-06
+ QS|                         eps_ppl:                                    1.0E-02
+ QS|                         eps_ppnl:                                   1.0E-08
+
+
+ ATOMIC KIND INFORMATION
+
+  1. Atomic kind: He                                    Number of atoms:       1
+
+     Orbital Basis Set                                         SZV-MOLOPT-SR-GTH
+
+       Number of orbital shell sets:                                           1
+       Number of orbital shells:                                               1
+       Number of primitive Cartesian functions:                                4
+       Number of Cartesian basis functions:                                    1
+       Number of spherical basis functions:                                    1
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    2s               11.042785      -0.333644
+                                                         2.784478      -0.384702
+                                                         0.777509      -0.281457
+                                                         0.222223      -0.083673
+
+       Atomic covalent radius [Angstrom]:                                  0.930
+
+       Atomic van der Waals radius [Angstrom]:                             1.400
+
+     GTH Potential information for                                    GTH-PBE-q2
+
+       Description:                       Goedecker-Teter-Hutter pseudopotential
+                                           Goedecker et al., PRB 54, 1703 (1996)
+                                          Hartwigsen et al., PRB 58, 3641 (1998)
+                                                      Krack, TCA 114, 145 (2005)
+
+       Gaussian exponent of the core charge distribution:              12.500000
+       Electronic configuration (s p d ...):                                   2
+
+       Parameters of the local part of the GTH pseudopotential:
+
+                          rloc        C1          C2          C3          C4
+                        0.200000   -9.122144    1.702708
+
+  2. Atomic kind: H                                     Number of atoms:       1
+
+     Orbital Basis Set                                         SZV-MOLOPT-SR-GTH
+
+       Number of orbital shell sets:                                           1
+       Number of orbital shells:                                               1
+       Number of primitive Cartesian functions:                                5
+       Number of Cartesian basis functions:                                    1
+       Number of spherical basis functions:                                    1
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    2s               10.068468      -0.133023
+                                                         2.680223      -0.177618
+                                                         0.791502      -0.258419
+                                                         0.239116      -0.107525
+                                                         0.082193      -0.014019
+
+       Atomic covalent radius [Angstrom]:                                  0.320
+
+       Atomic van der Waals radius [Angstrom]:                             1.090
+
+     GTH Potential information for                                    GTH-PBE-q1
+
+       Description:                       Goedecker-Teter-Hutter pseudopotential
+                                           Goedecker et al., PRB 54, 1703 (1996)
+                                          Hartwigsen et al., PRB 58, 3641 (1998)
+                                                      Krack, TCA 114, 145 (2005)
+
+       Gaussian exponent of the core charge distribution:              12.500000
+       Electronic configuration (s p d ...):                                   1
+
+       Parameters of the local part of the GTH pseudopotential:
+
+                          rloc        C1          C2          C3          C4
+                        0.200000   -4.178900    0.724463
+
+
+ MOLECULE KIND INFORMATION
+
+
+ All atoms are their own molecule, skipping detailed information
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          2
+                             - Shell sets:                                     2
+                             - Shells:                                         2
+                             - Primitive Cartesian functions:                  9
+                             - Cartesian basis functions:                      2
+                             - Spherical basis functions:                      2
+
+  Maximum angular momentum of- Orbital basis functions:                        0
+                             - Local part of the GTH pseudopotential:          2
+
+
+ MODULE QUICKSTEP: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.000000      3.000000      2.600000   2.0000   4.0026
+      2    2 H     1      3.000000      3.000000      3.400000   1.0000   1.0079
+
+
+
+ SCF PARAMETERS         Density guess:                                   RESTART
+                        --------------------------------------------------------
+                        max_scf:                                              20
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-05
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       0.00E+00
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        --------------------------------------------------------
+                        Outer loop SCF in use 
+                        No variables optimised in outer loop
+                        eps_scf                                         1.00E-05
+                        max_scf                                                2
+                        No outer loop optimization
+                        step_size                                       5.00E-01
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Cutoff [a.u.]                                                     50.0
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -20      19                Points:          40
+ PW_GRID|   Bounds   2            -20      19                Points:          40
+ PW_GRID|   Bounds   3            -20      19                Points:          40
+ PW_GRID| Volume element (a.u.^3)  0.2278E-01     Volume (a.u.^3)      1457.6403
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ PW_GRID| Information for grid number                                          2
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Cutoff [a.u.]                                                     16.7
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -12      11                Points:          24
+ PW_GRID|   Bounds   2            -12      11                Points:          24
+ PW_GRID|   Bounds   3            -12      11                Points:          24
+ PW_GRID| Volume element (a.u.^3)  0.1054         Volume (a.u.^3)      1457.6403
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ PW_GRID| Information for grid number                                          3
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Cutoff [a.u.]                                                      5.6
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1             -7       7                Points:          15
+ PW_GRID|   Bounds   2             -7       7                Points:          15
+ PW_GRID|   Bounds   3             -7       7                Points:          15
+ PW_GRID| Volume element (a.u.^3)  0.4319         Volume (a.u.^3)      1457.6403
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ PW_GRID| Information for grid number                                          4
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Cutoff [a.u.]                                                      1.9
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1             -4       3                Points:           8
+ PW_GRID|   Bounds   2             -4       3                Points:           8
+ PW_GRID|   Bounds   3             -4       3                Points:           8
+ PW_GRID| Volume element (a.u.^3)   2.847         Volume (a.u.^3)      1457.6403
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ PW_GRID| Information for grid number                                          5
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Cutoff [a.u.]                                                      0.6
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1             -3       2                Points:           6
+ PW_GRID|   Bounds   2             -3       2                Points:           6
+ PW_GRID|   Bounds   3             -3       2                Points:           6
+ PW_GRID| Volume element (a.u.^3)   6.748         Volume (a.u.^3)      1457.6403
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ POISSON| Solver                                                        PERIODIC
+ POISSON| Periodicity                                                        XYZ
+
+ RS_GRID| Information for grid number                                          1
+ RS_GRID|   Bounds   1            -20      19                Points:          40
+ RS_GRID|   Bounds   2            -20      19                Points:          40
+ RS_GRID|   Bounds   3            -20      19                Points:          40
+
+ RS_GRID| Information for grid number                                          2
+ RS_GRID|   Bounds   1            -12      11                Points:          24
+ RS_GRID|   Bounds   2            -12      11                Points:          24
+ RS_GRID|   Bounds   3            -12      11                Points:          24
+
+ RS_GRID| Information for grid number                                          3
+ RS_GRID|   Bounds   1             -7       7                Points:          15
+ RS_GRID|   Bounds   2             -7       7                Points:          15
+ RS_GRID|   Bounds   3             -7       7                Points:          15
+
+ RS_GRID| Information for grid number                                          4
+ RS_GRID|   Bounds   1             -4       3                Points:           8
+ RS_GRID|   Bounds   2             -4       3                Points:           8
+ RS_GRID|   Bounds   3             -4       3                Points:           8
+
+ RS_GRID| Information for grid number                                          5
+ RS_GRID|   Bounds   1             -3       2                Points:           6
+ RS_GRID|   Bounds   2             -3       2                Points:           6
+ RS_GRID|   Bounds   3             -3       2                Points:           6
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.000000      3.000000      2.600000   2.0000   4.0026
+      2    2 H     1      3.000000      3.000000      3.400000   1.0000   1.0079
+
+
+ Extrapolation method: initial_guess
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.16604065        -2.9738233472 -2.97E+00
+     - OT LS       0.33E+00    0.0                       -2.9865892472
+     2 OT CG       0.33E+00    0.0     0.00963365        -2.9913857055 -1.76E-02
+     - OT LS       0.13E+01    0.0                       -2.9913873060
+     3 OT CG       0.13E+01    0.0     0.00902088        -2.9913918774 -6.17E-06
+     - OT LS       0.28E+00    0.0                       -2.9908134408
+     4 OT CG       0.28E+00    0.0     0.00022917        -2.9914360153 -4.41E-05
+     - OT LS       0.27E+00    0.0                       -2.9914360441
+     5 OT CG       0.27E+00    0.0     0.00000003        -2.9914360441 -2.88E-08
+
+  *** SCF run converged in     5 steps ***
+
+
+  Electronic density on regular grids:         -2.0001120869       -0.0001120869
+  Core density on regular grids:                3.0004858961        0.0004858961
+  Total charge density on r-space grids:        1.0003738093
+  Total charge density g-space grids:           1.0003738093
+
+  Overlap energy of the core charge distribution:               0.00000011964788
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54259286759057
+  Hartree energy:                                               3.42296810807145
+  Exchange-correlation energy:                                 -0.90447425048841
+
+  Total energy:                                                -2.99143604406162
+
+  outer SCF iter =    1 RMS gradient =   0.32E-07 energy =         -2.9914360441
+  outer SCF loop converged in   1 iterations or    9 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.82E-03 energy =         -2.9914360441
+  CDFT SCF loop converged in   1 iterations or    9 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999180849943
+  Deviation from target       :                                 -8.192E-04
+  Strength of constraint      :                             0.186894372937
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000      -0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991436044061620
+
+ FORCES| Atomic forces [hartree/bohr]
+ FORCES|   Atom     x                    y                    z                    |f|
+ FORCES|      1  4.1980975032052E-08  4.1980977711600E-08  1.7066730778641E-01   1.7066730778642E-01
+ FORCES|      2 -1.8961842235869E-08 -1.8961841694006E-08 -1.5447803121395E-02   1.5447803121418E-02
+ FORCES| Sum     2.3019132796183E-08  2.3019136017594E-08  1.5521950466501E-01
+ FORCES| Total atomic force                                                      1.5521950466502E-01
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.001058      3.000000      2.600000   2.0000   4.0026
+      2    2 H     1      3.000000      3.000000      3.400000   1.0000   1.0079
+
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 0
+
+  B(1) =   1.000000
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 0
+
+  B(1) =   1.000000
+
+ Extrapolation method: ASPC
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00000210        -2.9914474788 -2.99E+00
+
+  *** SCF run converged in     1 steps ***
+
+
+  Electronic density on regular grids:         -2.0001120143       -0.0001120143
+  Core density on regular grids:                3.0004856839        0.0004856839
+  Total charge density on r-space grids:        1.0003736697
+  Total charge density g-space grids:           1.0003736697
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54259291698074
+  Hartree energy:                                               3.42295640477163
+  Exchange-correlation energy:                                 -0.90447406471800
+
+  Total energy:                                                -2.99144747883161
+
+  outer SCF iter =    1 RMS gradient =   0.21E-05 energy =         -2.9914474788
+  outer SCF loop converged in   1 iterations or    1 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.82E-03 energy =         -2.9914474788
+  CDFT SCF loop converged in   1 iterations or    1 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999181028507
+  Deviation from target       :                                 -8.190E-04
+  Strength of constraint      :                             0.186894372937
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000      -0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991447478833622
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      2.998942      3.000000      2.600000   2.0000   4.0026
+      2    2 H     1      3.000000      3.000000      3.400000   1.0000   1.0079
+
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 0
+
+  B(1) =   2.000000
+  B(2) =  -1.000000
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 0
+
+  B(1) =   2.000000
+  B(2) =  -1.000000
+
+ Extrapolation method: ASPC
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00000049        -2.9914487332 -2.99E+00
+
+  *** SCF run converged in     1 steps ***
+
+
+  Electronic density on regular grids:         -2.0001120141       -0.0001120141
+  Core density on regular grids:                3.0004856839        0.0004856839
+  Total charge density on r-space grids:        1.0003736699
+  Total charge density g-space grids:           1.0003736699
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54259127368259
+  Hartree energy:                                               3.42295790689682
+  Exchange-correlation energy:                                 -0.90447346077500
+
+  Total energy:                                                -2.99144873322999
+
+  outer SCF iter =    1 RMS gradient =   0.49E-06 energy =         -2.9914487332
+  outer SCF loop converged in   1 iterations or    1 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.83E-03 energy =         -2.9914487332
+  CDFT SCF loop converged in   1 iterations or    1 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999171840598
+  Deviation from target       :                                 -8.282E-04
+  Strength of constraint      :                             0.186894372937
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000      -0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991447478834302
+
+ DEBUG| Atom    E(x + 0.0020)    E(x - 0.0020)     f(numerical)    f(analytical)
+ DEBUG|    1      -2.99144748      -2.99144748      -0.00000000       0.00000004
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.000000      3.001058      2.600000   2.0000   4.0026
+      2    2 H     1      3.000000      3.000000      3.400000   1.0000   1.0079
+
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 1
+
+  B(1) =   2.500000
+  B(2) =  -2.000000
+  B(3) =   0.500000
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 1
+
+  B(1) =   2.500000
+  B(2) =  -2.000000
+  B(3) =   0.500000
+
+ Extrapolation method: ASPC
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00000062        -2.9914481060 -2.99E+00
+
+  *** SCF run converged in     1 steps ***
+
+
+  Electronic density on regular grids:         -2.0001120140       -0.0001120140
+  Core density on regular grids:                3.0004856839        0.0004856839
+  Total charge density on r-space grids:        1.0003736699
+  Total charge density g-space grids:           1.0003736699
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54259093249292
+  Hartree energy:                                               3.42295821877624
+  Exchange-correlation energy:                                 -0.90447333538133
+
+  Total energy:                                                -2.99144810603119
+
+  outer SCF iter =    1 RMS gradient =   0.62E-06 energy =         -2.9914481060
+  outer SCF loop converged in   1 iterations or    1 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.83E-03 energy =         -2.9914481060
+  CDFT SCF loop converged in   1 iterations or    1 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999174682392
+  Deviation from target       :                                 -8.253E-04
+  Strength of constraint      :                             0.186894372937
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000       0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991447478834365
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.000000      2.998942      2.600000   2.0000   4.0026
+      2    2 H     1      3.000000      3.000000      3.400000   1.0000   1.0079
+
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 2
+
+  B(1) =   2.800000
+  B(2) =  -2.800000
+  B(3) =   1.200000
+  B(4) =  -0.200000
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 2
+
+  B(1) =   2.800000
+  B(2) =  -2.800000
+  B(3) =   1.200000
+  B(4) =  -0.200000
+
+ Extrapolation method: ASPC
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00000068        -2.9914487332 -2.99E+00
+
+  *** SCF run converged in     1 steps ***
+
+
+  Electronic density on regular grids:         -2.0001120140       -0.0001120140
+  Core density on regular grids:                3.0004856839        0.0004856839
+  Total charge density on r-space grids:        1.0003736699
+  Total charge density g-space grids:           1.0003736699
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54259111817733
+  Hartree energy:                                               3.42295804904320
+  Exchange-correlation energy:                                 -0.90447340362387
+
+  Total energy:                                                -2.99144873322985
+
+  outer SCF iter =    1 RMS gradient =   0.68E-06 energy =         -2.9914487332
+  outer SCF loop converged in   1 iterations or    1 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.83E-03 energy =         -2.9914487332
+  CDFT SCF loop converged in   1 iterations or    1 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999171606283
+  Deviation from target       :                                 -8.284E-04
+  Strength of constraint      :                             0.186894372937
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000      -0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991447478834336
+
+ DEBUG| Atom    E(y + 0.0020)    E(y - 0.0020)     f(numerical)    f(analytical)
+ DEBUG|    1      -2.99144748      -2.99144748       0.00000000       0.00000004
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.000000      3.000000      2.601058   2.0000   4.0026
+      2    2 H     1      3.000000      3.000000      3.400000   1.0000   1.0079
+
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00017696        -2.9919490633 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9919490776
+     2 OT CG       0.31E+00    0.0     7.4238E-09        -2.9919490829 -1.96E-08
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001092172       -0.0001092172
+  Core density on regular grids:                3.0004777121        0.0004777121
+  Total charge density on r-space grids:        1.0003684949
+  Total charge density g-space grids:           1.0003684949
+
+  Overlap energy of the core charge distribution:               0.00000012457283
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54233606495878
+  Hartree energy:                                               3.42301990580905
+  Exchange-correlation energy:                                 -0.90448082857786
+
+  Total energy:                                                -2.99194908293110
+
+  outer SCF iter =    1 RMS gradient =   0.74E-08 energy =         -2.9919490829
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.24E-02 energy =         -2.9919490829
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.997567848942
+  Deviation from target       :                                 -2.432E-03
+  Strength of constraint      :                             0.186894372937
+  ------------------------------------------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     1.0461E-09        -2.9919466370 -2.99E+00
+
+  *** SCF run converged in     1 steps ***
+
+
+  Electronic density on regular grids:         -2.0001094329       -0.0001094329
+  Core density on regular grids:                3.0004777121        0.0004777121
+  Total charge density on r-space grids:        1.0003682792
+  Total charge density g-space grids:           1.0003682792
+
+  Overlap energy of the core charge distribution:               0.00000012457283
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54394351727260
+  Hartree energy:                                               3.42155311267953
+  Exchange-correlation energy:                                 -0.90507105022183
+
+  Total energy:                                                -2.99194663703798
+
+  outer SCF iter =    1 RMS gradient =   0.10E-08 energy =         -2.9919466370
+  outer SCF loop converged in   1 iterations or    1 steps
+
+
+  CDFT SCF iter =     2 RMS gradient =   0.14E-04 energy =         -2.9919466370
+  CDFT SCF loop converged in   2 iterations or    7 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999986224537
+  Deviation from target       :                                 -1.378E-05
+  Strength of constraint      :                             0.184893537320
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000       0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991770312630337
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.000000      3.000000      2.598942   2.0000   4.0026
+      2    2 H     1      3.000000      3.000000      3.400000   1.0000   1.0079
+
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00085175        -2.9907669421 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9907672734
+     2 OT CG       0.31E+00    0.0     0.00000017        -2.9907673977 -4.56E-07
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001157335       -0.0001157335
+  Core density on regular grids:                3.0004942924        0.0004942924
+  Total charge density on r-space grids:        1.0003785589
+  Total charge density g-space grids:           1.0003785589
+
+  Overlap energy of the core charge distribution:               0.00000011491226
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54780208117968
+  Hartree energy:                                               3.41843221764030
+  Exchange-correlation energy:                                 -0.90628779012593
+
+  Total energy:                                                -2.99076739766238
+
+  outer SCF iter =    1 RMS gradient =   0.17E-06 energy =         -2.9907673977
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.92E-02 energy =         -2.9907673977
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             1.009153386021
+  Deviation from target       :                                  9.153E-03
+  Strength of constraint      :                             0.180891866085
+  ------------------------------------------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00000138        -2.9907325820 -2.99E+00
+
+  *** SCF run converged in     1 steps ***
+
+
+  Electronic density on regular grids:         -2.0001148692       -0.0001148692
+  Core density on regular grids:                3.0004942924        0.0004942924
+  Total charge density on r-space grids:        1.0003794232
+  Total charge density g-space grids:           1.0003794232
+
+  Overlap energy of the core charge distribution:               0.00000011491226
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54169618595608
+  Hartree energy:                                               3.42398572465598
+  Exchange-correlation energy:                                 -0.90404358820616
+
+  Total energy:                                                -2.99073258199829
+
+  outer SCF iter =    1 RMS gradient =   0.14E-05 energy =         -2.9907325820
+  outer SCF loop converged in   1 iterations or    1 steps
+
+
+  CDFT SCF iter =     2 RMS gradient =   0.65E-05 energy =         -2.9907325820
+  CDFT SCF loop converged in   2 iterations or   15 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999993501153
+  Deviation from target       :                                 -6.499E-06
+  Strength of constraint      :                             0.188490285398
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000       0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991090156808249
+
+ DEBUG| Atom    E(z + 0.0020)    E(z - 0.0020)     f(numerical)    f(analytical)
+ DEBUG|    1      -2.99177031      -2.99109016       0.17003896       0.17066731
+
+ DEBUG| Atom  Coordinate   f(numerical)   f(analytical)   Difference   Error [%]
+ DEBUG|    1      x         -0.00000000      0.00000004   0.00000004           -
+ DEBUG|    1      y          0.00000000      0.00000004   0.00000004           -
+ DEBUG|    1      z          0.17003896      0.17066731   0.00062835       -0.37
+
+ *** WARNING in cp2k_debug.F:424 :: A mismatch between analytical and    ***
+ *** numerical forces has been detected. Check the implementation of the ***
+ *** analytical force calculation                                        ***
+
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.000000      3.000000      2.600000   2.0000   4.0026
+      2    2 H     1      3.001058      3.000000      3.400000   1.0000   1.0079
+
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00097765        -2.9917091475 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9917095822
+     2 OT CG       0.31E+00    0.0     0.00000022        -2.9917097401 -5.93E-07
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001108680       -0.0001108680
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003749220
+  Total charge density g-space grids:           1.0003749220
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.53380306781568
+  Hartree energy:                                               3.43108882115250
+  Exchange-correlation energy:                                 -0.90123932231638
+
+  Total energy:                                                -2.99170974006653
+
+  outer SCF iter =    1 RMS gradient =   0.22E-06 energy =         -2.9917097401
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.15E-01 energy =         -2.9917097401
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.984861583775
+  Deviation from target       :                                 -1.514E-02
+  Strength of constraint      :                             0.197684617171
+  ------------------------------------------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     1.8675E-15        -2.9916160817 -2.99E+00
+
+  *** SCF run converged in     1 steps ***
+
+
+  Electronic density on regular grids:         -2.0001122314       -0.0001122314
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003735586
+  Total charge density g-space grids:           1.0003735586
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54364825842729
+  Hartree energy:                                               3.42200099204647
+  Exchange-correlation energy:                                 -0.90486199106313
+
+  Total energy:                                                -2.99161608172994
+
+  outer SCF iter =    1 RMS gradient =   0.19E-14 energy =         -2.9916160817
+  outer SCF loop converged in   1 iterations or    1 steps
+
+
+  CDFT SCF iter =     2 RMS gradient =   0.18E-03 energy =         -2.9916160817
+  CDFT SCF loop converged in   2 iterations or    9 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999818437429
+  Deviation from target       :                                 -1.816E-04
+  Strength of constraint      :                             0.185426094006
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000       0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991439692895840
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.000000      3.000000      2.600000   2.0000   4.0026
+      2    2 H     1      2.998942      3.000000      3.400000   1.0000   1.0079
+
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00058339        -2.9915054726 -2.99E+00
+     - OT LS       0.32E+00    0.0                       -2.9915056283
+     2 OT CG       0.32E+00    0.0     0.00000008        -2.9915056874 -2.15E-07
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001133236       -0.0001133236
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003724665
+  Total charge density g-space grids:           1.0003724665
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.55159718362737
+  Hartree energy:                                               3.41482547815125
+  Exchange-correlation energy:                                 -0.90777873004929
+
+  Total energy:                                                -2.99150568742231
+
+  outer SCF iter =    1 RMS gradient =   0.83E-07 energy =         -2.9915056874
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.13E-01 energy =         -2.9915056874
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             1.012635420494
+  Deviation from target       :                                  1.264E-02
+  Strength of constraint      :                             0.175700963145
+  ------------------------------------------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00000264        -2.9914390821 -2.99E+00
+
+  *** SCF run converged in     1 steps ***
+
+
+  Electronic density on regular grids:         -2.0001121576       -0.0001121576
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003736324
+  Total charge density g-space grids:           1.0003736324
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54311291619773
+  Hartree energy:                                               3.42248937931195
+  Exchange-correlation energy:                                 -0.90466529138366
+
+  Total energy:                                                -2.99143908206066
+
+  outer SCF iter =    1 RMS gradient =   0.26E-05 energy =         -2.9914390821
+  outer SCF loop converged in   1 iterations or    1 steps
+
+
+  CDFT SCF iter =     2 RMS gradient =   0.34E-04 energy =         -2.9914390821
+  CDFT SCF loop converged in   2 iterations or   15 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999965575033
+  Deviation from target       :                                 -3.442E-05
+  Strength of constraint      :                             0.186245187933
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000       0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991439328947505
+
+ DEBUG| Atom    E(x + 0.0020)    E(x - 0.0020)     f(numerical)    f(analytical)
+ DEBUG|    2      -2.99143969      -2.99143933       0.00009099      -0.00000002
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.000000      3.000000      2.600000   2.0000   4.0026
+      2    2 H     1      3.000000      3.001058      3.400000   1.0000   1.0079
+
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00193043        -2.9914504352 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9914521328
+     2 OT CG       0.31E+00    0.0     0.00000087        -2.9914527573 -2.32E-06
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001116360       -0.0001116360
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003741541
+  Total charge density g-space grids:           1.0003741541
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.53933759374640
+  Hartree energy:                                               3.42595227139701
+  Exchange-correlation energy:                                 -0.90327719367853
+
+  Total energy:                                                -2.99145275733836
+
+  outer SCF iter =    1 RMS gradient =   0.87E-06 energy =         -2.9914527573
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.57E-02 energy =         -2.9914527573
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.994261492214
+  Deviation from target       :                                 -5.739E-03
+  Strength of constraint      :                             0.190947567179
+  ------------------------------------------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00000001        -2.9914392057 -2.99E+00
+
+  *** SCF run converged in     1 steps ***
+
+
+  Electronic density on regular grids:         -2.0001121571       -0.0001121571
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003736329
+  Total charge density g-space grids:           1.0003736329
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54310952192554
+  Hartree energy:                                               3.42249247796255
+  Exchange-correlation energy:                                 -0.90466404412759
+
+  Total energy:                                                -2.99143920574622
+
+  outer SCF iter =    1 RMS gradient =   0.13E-07 energy =         -2.9914392057
+  outer SCF loop converged in   1 iterations or    1 steps
+
+
+  CDFT SCF iter =     2 RMS gradient =   0.40E-04 energy =         -2.9914392057
+  CDFT SCF loop converged in   2 iterations or    7 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999959802785
+  Deviation from target       :                                 -4.020E-05
+  Strength of constraint      :                             0.186251818722
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000       0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991439329194251
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.000000      3.000000      2.600000   2.0000   4.0026
+      2    2 H     1      3.000000      2.998942      3.400000   1.0000   1.0079
+
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00160822        -2.9914378234 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9914390037
+     2 OT CG       0.31E+00    0.0     0.00000062        -2.9914394433 -1.62E-06
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001122464       -0.0001122464
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003735436
+  Total charge density g-space grids:           1.0003735436
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54375681888836
+  Hartree energy:                                               3.42190203329008
+  Exchange-correlation energy:                                 -0.90490187516419
+
+  Total energy:                                                -2.99143944330544
+
+  outer SCF iter =    1 RMS gradient =   0.62E-06 energy =         -2.9914394433
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.93E-03 energy =         -2.9914394433
+  CDFT SCF loop converged in   1 iterations or    3 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             1.000934257926
+  Deviation from target       :                                  9.343E-04
+  Strength of constraint      :                             0.185445986371
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000       0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991439688628008
+
+ DEBUG| Atom    E(y + 0.0020)    E(y - 0.0020)     f(numerical)    f(analytical)
+ DEBUG|    2      -2.99143933      -2.99143969      -0.00008986      -0.00000002
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.000000      3.000000      2.600000   2.0000   4.0026
+      2    2 H     1      3.000000      3.000000      3.401058   1.0000   1.0079
+
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00044452        -2.9915589006 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9915589908
+     2 OT CG       0.31E+00    0.0     0.00000005        -2.9915590244 -1.24E-07
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001124945       -0.0001124945
+  Core density on regular grids:                3.0004900943        0.0004900943
+  Total charge density on r-space grids:        1.0003775998
+  Total charge density g-space grids:           1.0003775998
+
+  Overlap energy of the core charge distribution:               0.00000011491226
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54512016163407
+  Hartree energy:                                               3.42054203562524
+  Exchange-correlation energy:                                 -0.90529695728560
+
+  Total energy:                                                -2.99155902442076
+
+  outer SCF iter =    1 RMS gradient =   0.47E-07 energy =         -2.9915590244
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.24E-02 energy =         -2.9915590244
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             1.002423002966
+  Deviation from target       :                                  2.423E-03
+  Strength of constraint      :                             0.183827690882
+  ------------------------------------------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00000092        -2.9915565970 -2.99E+00
+
+  *** SCF run converged in     1 steps ***
+
+
+  Electronic density on regular grids:         -2.0001122735       -0.0001122735
+  Core density on regular grids:                3.0004900943        0.0004900943
+  Total charge density on r-space grids:        1.0003778208
+  Total charge density g-space grids:           1.0003778208
+
+  Overlap energy of the core charge distribution:               0.00000011491226
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54351327822566
+  Hartree energy:                                               3.42200488682045
+  Exchange-correlation energy:                                 -0.90470628550386
+
+  Total energy:                                                -2.99155659700951
+
+  outer SCF iter =    1 RMS gradient =   0.92E-06 energy =         -2.9915565970
+  outer SCF loop converged in   1 iterations or    1 steps
+
+
+  CDFT SCF iter =     2 RMS gradient =   0.65E-05 energy =         -2.9915565970
+  CDFT SCF loop converged in   2 iterations or    7 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             1.000006473233
+  Deviation from target       :                                  6.473E-06
+  Strength of constraint      :                             0.185824148055
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000       0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991402611326614
+
+
+ MODULE DEBUG: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 He    2      3.000000      3.000000      2.600000   2.0000   4.0026
+      2    2 H     1      3.000000      3.000000      3.398942   1.0000   1.0079
+
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Spin 2
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ CDFT EXTERNAL SCF WAVEFUNCTION OPTIMIZATION
+
+  ---------------------------------- CDFT --------------------------------------
+  Optimizing a density constraint in an external SCF loop 
+  
+  Type of constraint:     Hirshfeld
+  Number of constraints:          1
+  Using fragment densities:       F
+  
+  Optimization with Newton's method using backtracking line search
+     The Jacobian is restarted every    1 energy evaluation
+                            or every    1 CDFT SCF iteration
+  Optimizer step size:   1.0000
+
+  Reusing OT preconditioner:       F
+
+  Hirshfeld constraint settings
+  
+  Shape function type:      Density
+
+  ---------------------------------- CDFT --------------------------------------
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00054129        -2.9911533715 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9911535051
+     2 OT CG       0.31E+00    0.0     0.00000007        -2.9911535548 -1.83E-07
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001119647       -0.0001119647
+  Core density on regular grids:                3.0004818041        0.0004818041
+  Total charge density on r-space grids:        1.0003698394
+  Total charge density g-space grids:           1.0003698394
+
+  Overlap energy of the core charge distribution:               0.00000012457283
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54213448111820
+  Hartree energy:                                               3.42351571659947
+  Exchange-correlation energy:                                 -0.90441227075175
+
+  Total energy:                                                -2.99115355475585
+
+  outer SCF iter =    1 RMS gradient =   0.69E-07 energy =         -2.9911535548
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+  CDFT SCF iter =     1 RMS gradient =   0.12E-03 energy =         -2.9911535548
+  CDFT SCF loop converged in   1 iterations or    3 steps
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.999883599029
+  Deviation from target       :                                 -1.164E-04
+  Strength of constraint      :                             0.187386303774
+  ------------------------------------------------------------------------
+
+  Integrated spin density:                                          0.0000000000
+  Integrated absolute spin density:                                 0.0000000000
+  Ideal and single determinant S**2 :                    0.000000      -0.000000
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -2.991464759898523
+
+ DEBUG| Atom    E(z + 0.0020)    E(z - 0.0020)     f(numerical)    f(analytical)
+ DEBUG|    2      -2.99140261      -2.99146476      -0.01553714      -0.01544780
+
+ DEBUG| Atom  Coordinate   f(numerical)   f(analytical)   Difference   Error [%]
+ DEBUG|    2      x          0.00009099     -0.00000002  -0.00009101           -
+ DEBUG|    2      y         -0.00008986     -0.00000002   0.00008984           -
+ DEBUG|    2      z         -0.01553714     -0.01544780   0.00008934        0.58
+
+ *** WARNING in cp2k_debug.F:424 :: A mismatch between analytical and    ***
+ *** numerical forces has been detected. Check the implementation of the ***
+ *** analytical force calculation                                        ***
+
+
+ DEBUG|======================== BEGIN OF SUMMARY ===============================
+ DEBUG| Atom  Coordinate   f(numerical)   f(analytical)   Difference   Error [%]
+ DEBUG|    1      x         -0.00000000      0.00000004   0.00000004           -
+ DEBUG|    1      y          0.00000000      0.00000004   0.00000004           -
+ DEBUG|    1      z          0.17003896      0.17066731   0.00062835       -0.37
+ DEBUG|    2      x          0.00009099     -0.00000002  -0.00009101           -
+ DEBUG|    2      y         -0.00008986     -0.00000002   0.00008984           -
+ DEBUG|    2      z         -0.01553714     -0.01544780   0.00008934        0.58
+ DEBUG| Sum of differences:                               0.00089862        0.58
+ DEBUG|======================== END OF SUMMARY =================================
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops     1 x     1 x     2                 1784       0.0%    100.0%      0.0%     
+ flops     2 x     1 x     1                 2024       0.0%    100.0%      0.0%     
+ flops     2 x     1 x     2                 2048       0.0%    100.0%      0.0%     
+ flops     1 x     1 x     1                 8988       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                        14.844000E+03       0.0%    100.0%      0.0%
+ flops max/rank                     14.844000E+03       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                               5702       0.0%    100.0%      0.0%
+ number of processed stacks                  2705       0.0%    100.0%      0.0%
+ average stack size                                     0.0       2.1       0.0
+ marketing flops                    15.336000E+03
+ -------------------------------------------------------------------------------
+ # multiplications                           2705
+ max memory usage/rank               1.455993E+09
+ # max total images/rank                        1
+ # max 3D layers                                1
+ # MPI messages exchanged                       0
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                5                     12.
+ MP_Allreduce        11882                      8.
+ MP_Alltoall         14734                     32.
+ MP_ISend            10820                     43.
+ MP_IRecv            10820                     43.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 0     collocate ortho    CPU                                  52216      60.78%
+ 0     integrate ortho    CPU                                  32528      37.87%
+ 0     collocate general  CPU                                    730       0.85%
+ 1     integrate ortho    CPU                                    428       0.50%
+ 1     integrate general  CPU                                      2       0.00%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                           3620     0.000     0.000     0.731     0.731
+ 3d_local                          3600     0.002     0.002     0.723     0.723
+ 3d_l_bw_i_40_40_40                1135     0.399     0.399     0.399     0.399
+ 3d_l_fw_i_40_40_40                 873     0.291     0.291     0.291     0.291
+ 3d_l_fw_i_24_24_24                 244     0.016     0.016     0.016     0.016
+ 3d_l_bw_i_24_24_24                 154     0.010     0.010     0.010     0.010
+ register_3d_local                   20     0.000     0.000     0.008     0.008
+ register_3d_l_bw_i_24_24_24          1     0.003     0.003     0.003     0.003
+ register_3d_l_fw_i_24_24_24          1     0.002     0.002     0.002     0.002
+ 3d_l_fw_i_15_15_15                 244     0.002     0.002     0.002     0.002
+ 3d_l_bw_i_15_15_15                 154     0.001     0.001     0.001     0.001
+ register_3d_l_fw_i_40_40_40          1     0.001     0.001     0.001     0.001
+ register_3d_l_bw_i_40_40_40          1     0.001     0.001     0.001     0.001
+ 3d_l_fw_i_8_8_8                    244     0.000     0.000     0.000     0.000
+ 3d_l_bw_i_8_8_8                    154     0.000     0.000     0.000     0.000
+ 3d_l_fw_i_6_6_6                    244     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_24_24_24          1     0.000     0.000     0.000     0.000
+ 3d_l_bw_i_6_6_6                    154     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_24_24_24          1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_40_40_40          1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_40_40_40          1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_i_15_15_15          1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_6_6_6             1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_8_8_8             1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_i_8_8_8             1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_i_6_6_6             1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_i_15_15_15          1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_i_8_8_8             1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_i_6_6_6             1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_15_15_15          1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_15_15_15          1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_8_8_8             1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_6_6_6             1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  9           2           2
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 664
+
+ -------------------------------------------------------------------------------
+ ----                             MULTIGRID INFO                            ----
+ -------------------------------------------------------------------------------
+ count for grid        1:           1797          cutoff [a.u.]           50.00
+ count for grid        2:           1064          cutoff [a.u.]           16.67
+ count for grid        3:            366          cutoff [a.u.]            5.56
+ count for grid        4:              5          cutoff [a.u.]            1.85
+ count for grid        5:              0          cutoff [a.u.]            0.62
+ total gridlevel count  :           3232
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                6
+ MP_Bcast              116                     13.
+ MP_Allreduce         1560                      6.
+ MP_Sync               253
+ MP_Alltoall           372                     45.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ N. Holmberg, K. Laasonen.
+ J. Chem. Phys. 149, 104702 (2018).
+ Diabatic model for electrochemical hydrogen evolution based on constrained DFT 
+ configuration interaction.
+ https://doi.org/10.1063/1.5038959
+
+ N. Holmberg, K. Laasonen.
+ J. Chem. Theory Comput. 13, 587-601 (2017).
+ Efficient Constrained Density Functional Theory Implementation for Simulation 
+ of Condensed Phase Electron Transfer Reactions.
+ https://doi.org/10.1021/acs.jctc.6b01085
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ V. Weber, J. VandeVondele, J. Hutter, A. M. N. Niklasson.
+ J. Chem. Phys. 128, 084113 (2008).
+ Direct energy functional minimization under orthogonality constraints.
+ https://doi.org/10.1063/1.2841077
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 127, 114105 (2007).
+ Gaussian basis sets for accurate calculations on molecular systems in gas and 
+ condensed phases.
+ https://doi.org/10.1063/1.2770708
+
+ T. D. Kühne, M. Krack, F. R. Mohamed, M. Parrinello.
+ Phys. Rev. Lett. 98, 066401 (2007).
+ Efficient and accurate Car-Parrinello-like approach to Born-Oppenheimer 
+ molecular dynamics.
+ https://doi.org/10.1103/PhysRevLett.98.066401
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ J. Kolafa.
+ J. Comput. Chem. 25, 335-342 (2004).
+ Time-reversible always stable predictor-corrector method for molecular dynamics 
+ of polarizable molecules.
+ https://doi.org/10.1002/jcc.10385
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 118, 4365-4369 (2003).
+ An efficient orbital transformation method for electronic structure 
+ calculations.
+ https://doi.org/10.1063/1.1543154
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ J. P. Perdew, K. Burke, M. Ernzerhof.
+ Phys. Rev. Lett. 77, 3865-3868 (1996).
+ Generalized gradient approximation made simple.
+ https://doi.org/10.1103/PhysRevLett.77.3865
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.004    0.004    3.525    3.525
+ qs_energies                         13  2.1    0.001    0.001    3.464    3.464
+ cdft_scf_loop                       13  3.1    0.001    0.001    2.947    2.947
+ scf_env_do_scf                      31  4.4    0.002    0.002    2.890    2.890
+ rebuild_ks_matrix                  110  7.2    0.000    0.000    2.438    2.438
+ qs_ks_build_kohn_sham_matrix       110  8.2    0.008    0.008    2.438    2.438
+ qs_ks_update_qs_env                140  6.3    0.000    0.000    2.405    2.405
+ scf_env_do_scf_inner_loop           97  5.6    0.005    0.005    1.961    1.961
+ qs_vxc_create                      110  9.2    0.001    0.001    1.952    1.952
+ xc_vxc_pw_create                    77 10.0    0.031    0.031    1.575    1.575
+ xc_rho_set_and_dset_create         110 11.2    0.044    0.044    1.540    1.540
+ xc_functional_eval                 110 12.2    0.000    0.000    1.036    1.036
+ pbe_lsd_eval                       110 13.2    1.036    1.036    1.036    1.036
+ qs_cdft_line_search                  6  4.0    0.001    0.001    1.022    1.022
+ init_scf_loop                       31  5.4    0.001    0.001    0.923    0.923
+ fft_wrap_pw1pw2                   3600 11.2    0.005    0.005    0.874    0.874
+ fft_wrap_pw1pw2_50                2008 12.8    0.004    0.004    0.817    0.817
+ fft3d_s                           3600 13.2    0.725    0.725    0.725    0.725
+ xc_pw_derive                      1122 12.1    0.002    0.002    0.686    0.686
+ qs_calculate_inverse_jacobian        6  4.0    0.002    0.002    0.568    0.568
+ qs_rho_update_rho_low              122  6.4    0.000    0.000    0.507    0.507
+ calculate_rho_elec                 244  7.4    0.029    0.029    0.507    0.507
+ dbcsr_multiply_generic            2705 10.8    0.029    0.029    0.405    0.405
+ xc_exc_calc                         33 10.8    0.004    0.004    0.376    0.376
+ xc_pw_divergence                   154 11.0    0.001    0.001    0.359    0.359
+ qs_forces                            1  2.0    0.000    0.000    0.315    0.315
+ qs_scf_new_mos                      97  6.6    0.001    0.001    0.293    0.293
+ qs_scf_loop_do_ot                   97  7.6    0.000    0.000    0.292    0.292
+ ot_scf_mini                         97  8.6    0.001    0.001    0.261    0.261
+ density_rs2pw                      244  8.4    0.003    0.003    0.259    0.259
+ sum_up_and_integrate                77  9.0    0.001    0.001    0.225    0.225
+ grid_collocate_task_list           244  8.4    0.218    0.218    0.218    0.218
+ integrate_v_rspace                 154 10.0    0.001    0.001    0.216    0.216
+ make_m2s                          5410 11.8    0.013    0.013    0.200    0.200
+ qs_ot_get_orbitals_ref             194  9.6    0.001    0.001    0.170    0.170
+ hirshfeld_constraint               110  9.2    0.000    0.000    0.153    0.153
+ make_images                       5410 12.8    0.032    0.032    0.130    0.130
+ pw_spline2_interpolate_values_    1122 13.1    0.126    0.126    0.126    0.126
+ grid_integrate_task_list           154 11.0    0.121    0.121    0.121    0.121
+ prepare_preconditioner              31  6.4    0.000    0.000    0.114    0.114
+ qs_ot_ref_poly                     190 10.6    0.000    0.000    0.108    0.108
+ hirshfeld_constraint_low            15  7.5    0.104    0.104    0.108    0.108
+ init_scf_run                        13  3.1    0.000    0.000    0.096    0.096
+ scf_env_initial_rho_setup           13  4.1    0.000    0.000    0.096    0.096
+ potential_pw2rs                    154 11.0    0.002    0.002    0.094    0.094
+ multiply_cannon                   2705 11.8    0.046    0.046    0.090    0.090
+ ot_mini                             97  9.6    0.000    0.000    0.090    0.090
+ pw_spline2_deriv_g                1122 13.1    0.090    0.090    0.090    0.090
+ wfi_extrapolate                     13  5.1    0.002    0.002    0.082    0.082
+ subspace_eigenvalues_ks_dbcsr      124  7.9    0.001    0.001    0.075    0.075
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 26
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 17:56:55.907
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login4
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3694410
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/benchmark
+                                           /hir
+                                           shfeld_charges/constrained_dft_forces
+                                           /current_master
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/        mp_world_finalize: assert failed: leaking communicators 1     *
+ *    |                                                                        *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                          mpiwrap/message_passing.F:1387 *
+ *******************************************************************************
+

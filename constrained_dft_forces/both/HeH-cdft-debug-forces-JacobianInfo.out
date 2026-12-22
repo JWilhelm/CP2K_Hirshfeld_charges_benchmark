@@ -1,0 +1,456 @@
+
+ ================================== JACOBIAN CALCULATION =================================
+ Evaluating inverse Jacobian using finite differences
+ Energy evaluation:          5, CDFT SCF iteration:          1
+ Type               : First order forward difference
+ Step size          :   5.0000E-03
+ 
+ #####################################
+ ###  Constraint          1 of   1 ###
+ #####################################
+ #####################################
+ ###  Energy evaluation   1 of   1 ###
+ #####################################
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00492986        -2.9919774581 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9919885361
+     2 OT CG       0.31E+00    0.0     0.00000576        -2.9919926198 -1.52E-05
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001086757       -0.0001086757
+  Core density on regular grids:                3.0004777121        0.0004777121
+  Total charge density on r-space grids:        1.0003690364
+  Total charge density g-space grids:           1.0003690364
+
+  Overlap energy of the core charge distribution:               0.00000012457283
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.53831190292135
+  Hartree energy:                                               3.42671801356552
+  Exchange-correlation energy:                                 -0.90300193740571
+
+  Total energy:                                                -2.99199261980961
+
+  outer SCF iter =    1 RMS gradient =   0.58E-05 energy =         -2.9919926198
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.991396677811
+  Deviation from target       :                                 -8.603E-03
+  Strength of constraint      :                             0.191894372937
+  ------------------------------------------------------------------------
+
+ ================================== JACOBIAN CALCULATED ==================================
+
+ ================================== JACOBIAN CALCULATION =================================
+ Evaluating inverse Jacobian using finite differences
+ Energy evaluation:          6, CDFT SCF iteration:          1
+ Type               : First order forward difference
+ Step size          :   5.0000E-03
+ 
+ #####################################
+ ###  Constraint          1 of   1 ###
+ #####################################
+ #####################################
+ ###  Energy evaluation   1 of   1 ###
+ #####################################
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00489758        -2.9907379755 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9907489221
+     2 OT CG       0.31E+00    0.0     0.00000580        -2.9907529965 -1.50E-05
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001151898       -0.0001151898
+  Core density on regular grids:                3.0004942924        0.0004942924
+  Total charge density on r-space grids:        1.0003791026
+  Total charge density g-space grids:           1.0003791026
+
+  Overlap energy of the core charge distribution:               0.00000011491226
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54395717446392
+  Hartree energy:                                               3.42191938453410
+  Exchange-correlation energy:                                 -0.90487511088614
+
+  Total energy:                                                -2.99075299651177
+
+  outer SCF iter =    1 RMS gradient =   0.58E-05 energy =         -2.9907529965
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             1.003313715116
+  Deviation from target       :                                  3.314E-03
+  Strength of constraint      :                             0.185663157375
+  ------------------------------------------------------------------------
+
+ ================================== JACOBIAN CALCULATED ==================================
+
+ ================================== JACOBIAN CALCULATION =================================
+ Evaluating inverse Jacobian using finite differences
+ Energy evaluation:          7, CDFT SCF iteration:          1
+ Type               : First order forward difference
+ Step size          :   5.0000E-03
+ 
+ #####################################
+ ###  Constraint          1 of   1 ###
+ #####################################
+ #####################################
+ ###  Energy evaluation   1 of   1 ###
+ #####################################
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00499256        -2.9918026486 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9918139760
+     2 OT CG       0.31E+00    0.0     0.00000579        -2.9918180517 -1.54E-05
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001103081       -0.0001103081
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003754819
+  Total charge density g-space grids:           1.0003754819
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.52978479627148
+  Hartree energy:                                               3.43486372124855
+  Exchange-correlation energy:                                 -0.89975756688413
+
+  Total energy:                                                -2.99181805172981
+
+  outer SCF iter =    1 RMS gradient =   0.58E-05 energy =         -2.9918180517
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.978590898949
+  Deviation from target       :                                 -2.141E-02
+  Strength of constraint      :                             0.202686121812
+  ------------------------------------------------------------------------
+
+ ================================== JACOBIAN CALCULATED ==================================
+
+ ================================== JACOBIAN CALCULATION =================================
+ Evaluating inverse Jacobian using finite differences
+ Energy evaluation:          8, CDFT SCF iteration:          1
+ Type               : First order forward difference
+ Step size          :   5.0000E-03
+ 
+ #####################################
+ ###  Constraint          1 of   1 ###
+ #####################################
+ #####################################
+ ###  Energy evaluation   1 of   1 ###
+ #####################################
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00487368        -2.9914581468 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9914690027
+     2 OT CG       0.31E+00    0.0     0.00000578        -2.9914730911 -1.49E-05
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001127783       -0.0001127783
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003730117
+  Total charge density g-space grids:           1.0003730117
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54762170156676
+  Hartree energy:                                               3.41839641566032
+  Exchange-correlation energy:                                 -0.90632090654665
+
+  Total energy:                                                -2.99147309108285
+
+  outer SCF iter =    1 RMS gradient =   0.58E-05 energy =         -2.9914730911
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             1.006640040454
+  Deviation from target       :                                  6.640E-03
+  Strength of constraint      :                             0.180627354191
+  ------------------------------------------------------------------------
+
+ ================================== JACOBIAN CALCULATED ==================================
+
+ ================================== JACOBIAN CALCULATION =================================
+ Evaluating inverse Jacobian using finite differences
+ Energy evaluation:          9, CDFT SCF iteration:          1
+ Type               : First order forward difference
+ Step size          :   5.0000E-03
+ 
+ #####################################
+ ###  Constraint          1 of   1 ###
+ #####################################
+ #####################################
+ ###  Energy evaluation   1 of   1 ###
+ #####################################
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00495284        -2.9914970478 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9915082156
+     2 OT CG       0.31E+00    0.0     0.00000579        -2.9915122918 -1.52E-05
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001110875       -0.0001110875
+  Core density on regular grids:                3.0004857900        0.0004857900
+  Total charge density on r-space grids:        1.0003747026
+  Total charge density g-space grids:           1.0003747026
+
+  Overlap energy of the core charge distribution:               0.00000011964469
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.53538182434876
+  Hartree energy:                                               3.42961623352837
+  Exchange-correlation energy:                                 -0.90182099393224
+
+  Total energy:                                                -2.99151229179784
+
+  outer SCF iter =    1 RMS gradient =   0.58E-05 energy =         -2.9915122918
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.988156828763
+  Deviation from target       :                                 -1.184E-02
+  Strength of constraint      :                             0.195866545717
+  ------------------------------------------------------------------------
+
+ ================================== JACOBIAN CALCULATED ==================================
+
+ ================================== JACOBIAN CALCULATION =================================
+ Evaluating inverse Jacobian using finite differences
+ Energy evaluation:         11, CDFT SCF iteration:          1
+ Type               : First order forward difference
+ Step size          :   5.0000E-03
+ 
+ #####################################
+ ###  Constraint          1 of   1 ###
+ #####################################
+ #####################################
+ ###  Energy evaluation   1 of   1 ###
+ #####################################
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  ortho_irac     : CHOL                           irac_degree    :             4
+  max_irac       :            50                  eps_irac       :   0.10000E-09
+  eps_irac_switch:   0.10000E-01                  eps_irac_quick_exit: 0.100E-04
+  on_the_fly_loc : F
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.0     0.00492296        -2.9915625540 -2.99E+00
+     - OT LS       0.31E+00    0.0                       -2.9915736050
+     2 OT CG       0.31E+00    0.0     0.00000582        -2.9915776903 -1.51E-05
+
+  *** SCF run converged in     2 steps ***
+
+
+  Electronic density on regular grids:         -2.0001119472       -0.0001119472
+  Core density on regular grids:                3.0004900943        0.0004900943
+  Total charge density on r-space grids:        1.0003781470
+  Total charge density g-space grids:           1.0003781470
+
+  Overlap energy of the core charge distribution:               0.00000011491226
+  Self energy of the core charge distribution:                 -7.05236979434695
+  Core Hamiltonian energy:                                      1.54114603897233
+  Hartree energy:                                               3.42417070554076
+  Exchange-correlation energy:                                 -0.90383557180370
+
+  Total energy:                                                -2.99157769025154
+
+  outer SCF iter =    1 RMS gradient =   0.58E-05 energy =         -2.9915776903
+  outer SCF loop converged in   1 iterations or    3 steps
+
+
+ *** WARNING in input/cp_output_handling.F:801 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ------------------- Hirshfeld constraint information -------------------
+  Atomic group                :                                          1
+  Type of constraint          :                  Charge density constraint
+  Target value of constraint  :                             1.000000000000
+  Current value of constraint :                             0.996348815079
+  Deviation from target       :                                 -3.651E-03
+  Strength of constraint      :                             0.188756127452
+  ------------------------------------------------------------------------
+
+ ================================== JACOBIAN CALCULATED ==================================

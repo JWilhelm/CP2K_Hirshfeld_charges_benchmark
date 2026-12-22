@@ -1,0 +1,453 @@
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 16:13:14.119
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                                359466
+  **** **  *******  **  PROGRAM STARTED IN /scratch/benchmark
+                                           /hir
+                                           shfeld_charges/atoms/Hf
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   45d27ec517
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 13:21:41
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/benchmark
+ CP2K|                        02_common_runs_speed/cp2k_master_45d27ec_build
+ CP2K| Program executable     /scratch/benchmark
+ CP2K|                        02_common_runs_speed/cp2k_master_45d27ec_build/bin
+ CP2K|                        /cp2k.psmp
+ CP2K| Data directory path    /scratch/benchmark
+ CP2K|                        02_common_runs_speed/cp2k_master_45d27ec/data
+ CP2K| Input file name                                                  atom.inp
+
+ GLOBAL| Method name                                                        ATOM
+ GLOBAL| Project name                                                         Hf
+ GLOBAL| Run type                                                   ENERGY_FORCE
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             270303556     270303556     270303556     270303556
+ MEMORY| Buffers                   176           176           176           176
+ MEMORY| Cached              128097604     128097604     128097604     128097604
+ MEMORY| Slab                 32566624      32566624      32566624      32566624
+ MEMORY| SReclaimable         28047384      28047384      28047384      28047384
+ MEMORY| MemLikelyFree       416213920     416213920     416213920     416213920
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+
+                           ****  ******  ****   ****   
+                          **  ** ****** **  ** ******  
+                          ******   **   **  ** **  **  
+                          **  **   **    ****  **  **  
+                                                       
+                             University of Zurich      
+                                 2009 - 2015           
+                                                       
+                                 Version 0.0           
+                                                                   
+
+
+ Atomic Energy Calculation             Hafnium [Hf]          Atomic number:   72
+
+
+ METHOD    | Restricted Kohn-Sham Calculation
+ METHOD    | Nonrelativistic Calculation
+ FUNCTIONAL| PADE:
+ FUNCTIONAL| S. Goedecker, M. Teter and J. Hutter, Phys. Rev. B 54, 1703 (1996) 
+
+ Electronic structure
+    Total number of core electrons                                         60.00
+    Total number of valence electrons                                      12.00
+    Total number of electrons                                              72.00
+    Multiplicity                                                   not specified
+    S   [  2.00  2.00  2.00  2.00] 2.00  2.00
+    P   [  6.00  6.00  6.00] 6.00
+    D   [ 10.00 10.00] 2.00
+    F   [ 14.00]
+
+
+ *******************************************************************************
+                  Iteration          Convergence                     Energy [au]
+ *******************************************************************************
+                          1         1.19131                     -48.340055671995
+                          2        0.923612                     -48.348986382463
+                          3        0.921402E-01                 -48.878120708512
+                          4        0.334044E-01                 -48.896215937128
+                          5        0.202773E-02                 -48.897254106946
+                          6        0.450556E-04                 -48.897261966770
+                          7        0.215383E-05                 -48.897261970554
+                          8        0.677600E-08                 -48.897261970569
+
+ Energy components [Hartree]           Total Energy ::          -48.897261970569
+                                        Band Energy ::          -13.194714805237
+                                     Kinetic Energy ::           15.496037299402
+                                   Potential Energy ::          -64.393299269971
+                                      Virial (-V/T) ::            4.155468783781
+                                        Core Energy ::          -80.688580647070
+                                          XC Energy ::           -5.671357349801
+                                     Coulomb Energy ::           37.462676026303
+                       Total Pseudopotential Energy ::          -96.184617946472
+                       Local Pseudopotential Energy ::          -85.379973029389
+                    Nonlocal Pseudopotential Energy ::          -10.804644917084
+
+ Orbital energies  State     L     Occupation   Energy[a.u.]          Energy[eV]
+
+                       1     0          2.000      -2.403013          -65.389304
+                       2     0          2.000      -0.192626           -5.241617
+
+                       1     1          6.000      -1.299891          -35.371820
+
+                       1     2          2.000      -0.102047           -2.776843
+
+
+ Total Electron Density at R=0:                                         0.000001
+
+ Atomic orbital expansion coefficients []
+
+    ORBITAL      L = 0      State =   1
+        6.714038570837591E-04
+       -4.263487504967911E-03
+        1.539004909182213E-02
+        1.949421699164067E-02
+        7.889197762636526E-01
+        1.612239399766970E+00
+        7.004406142824441E-01
+       -5.255559917297355E+00
+        2.221287694470708E+00
+       -6.211514144066390E-02
+       -8.790468769541163E-02
+        9.834938268597132E-02
+       -8.751795580355728E-02
+        7.358878971538521E-02
+       -6.055664001988862E-02
+        4.926880284964355E-02
+       -3.969576187483868E-02
+        3.154131526751033E-02
+       -2.443153436677452E-02
+        1.799283867024382E-02
+       -1.193423312435586E-02
+        6.196308539311745E-03
+       -1.162931335210052E-03
+       -2.241261601861315E-03
+        2.982835110147090E-03
+       -1.143159313785149E-03
+       -1.071724795998958E-03
+        9.747907740099225E-04
+        6.518206167058057E-04
+       -4.057297043502626E-04
+       -7.388902983499294E-04
+
+    ORBITAL      L = 0      State =   2
+        4.427185598846961E-02
+        1.757681293832767E-01
+        2.576024640170247E-01
+       -6.311568172968254E-02
+       -4.737417708724541E-01
+       -1.084825418085928E+00
+        2.068727912173114E-01
+        1.507701180648246E+00
+       -6.721475077819890E-01
+        1.501744469454780E-01
+       -8.592678002850655E-02
+        6.182454221827805E-02
+       -4.778499015749253E-02
+        3.794464052058200E-02
+       -3.044382800424827E-02
+        2.448226232641284E-02
+       -1.961780573044773E-02
+        1.554701603998674E-02
+       -1.202637855644900E-02
+        8.849357154929899E-03
+       -5.864131900974652E-03
+        3.038468485753991E-03
+       -5.608041184012994E-04
+       -1.113073488120547E-03
+        1.473885598695099E-03
+       -5.628460169699412E-04
+       -5.306193601696623E-04
+        4.812581967770684E-04
+        3.225146573409894E-04
+       -2.002961674077981E-04
+       -3.652436154730915E-04
+
+    ORBITAL      L = 1      State =   1
+       -1.024245414297104E-04
+       -1.649417560247534E-03
+       -7.110700933887477E-02
+       -4.725106717234954E-01
+       -1.449524122320274E+00
+       -7.362121553539067E-01
+        2.846979446468928E+00
+       -3.811567370712018E-01
+        2.211845132721156E-01
+       -2.112594747736458E-01
+        2.211487385322556E-01
+       -2.361644570081200E-01
+        2.496225467402765E-01
+       -2.526910405907289E-01
+        2.303217717555573E-01
+       -1.625122145191390E-01
+        4.487056838463657E-02
+        6.315232979201939E-02
+       -4.461817695327942E-02
+       -5.100738705191392E-02
+       -2.320813509502502E-02
+       -7.172866839712697E-03
+       -1.781647002734440E-03
+       -3.884356708519811E-04
+
+    ORBITAL      L = 2      State =   1
+        4.581454964841617E-03
+        1.402088050036858E-02
+        7.473384260420694E-02
+        2.017801555447371E-01
+        5.527580358197817E-01
+        1.793218987370231E-01
+       -2.753033158076040E-01
+        2.180472762559651E-01
+       -2.629922606674174E-01
+        3.611590909341618E-01
+       -5.114189493021675E-01
+        7.081209023459323E-01
+       -8.938620547643593E-01
+        8.744673109476593E-01
+       -3.337719477949472E-01
+       -4.491130406026184E-01
+       -1.454276218288885E-01
+       -2.738843020158003E-02
+       -3.812366246063138E-03
+       -4.442911854493411E-04
+
+ POWELL| Start optimization procedure
+ POWELL| Number of function evaluations                                       92
+ POWELL| Final value of function                                0.2195378162E-01
+ Optimized representation of density using a Geometrical Gaussian basis
+ Number of Gaussians:  8
+         Starting exponent:  0.063574          Proportionality factor:  2.208265
+ Expansion coefficients
+        0.0338282588        0.0132034689        0.4422286455        2.7857809054
+       -6.2437460988        3.9442942505       -1.2280294190        0.2782146271
+
+
+                             NORMAL TERMINATION OF     
+                                                       
+                           ****  ******  ****   ****   
+                          **  ** ****** **  ** ******  
+                          ******   **   **  ** **  **  
+                          **  **   **    ****  **  **  
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 596
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                8
+ MP_Allreduce           25                     12.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.003    0.003    0.027    0.027
+ atom_code                            1  2.0    0.000    0.000    0.024    0.024
+ atom_energy_opt                      1  3.0    0.009    0.009    0.024    0.024
+ calculate_atom                       1  4.0    0.000    0.000    0.009    0.009
+ calculate_atom_restricted            1  5.0    0.006    0.006    0.009    0.009
+ calculate_atom_vxc_lda               8  6.0    0.003    0.003    0.003    0.003
+ init_atom_basis                      2  4.0    0.003    0.003    0.003    0.003
+ parser_read_line                  3373  4.0    0.000    0.000    0.002    0.002
+ parser_read_line_low                 4  5.0    0.002    0.002    0.002    0.002
+ atom_int_setup                       1  4.0    0.000    0.000    0.001    0.001
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 0
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 16:13:21.593
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login3
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                                359466
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/benchmark
+                                           /hir
+                                           shfeld_charges/atoms/Hf

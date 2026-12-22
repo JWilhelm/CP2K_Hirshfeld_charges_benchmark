@@ -1,0 +1,20 @@
+cases/CH4/GAPW                   largest difference of the 7 predicted results 0.0174   Q_A 0.034 0.016 0.016 0.016 0.016
+cases/CH4/GAPW_all_electron      largest difference of the 7 predicted results 0.0092   Q_A 1.639 0.011 0.011 0.011 0.011
+cases/CO/GAPW                    largest difference of the 7 predicted results 0.0016   Q_A 0.004 0.083
+cases/CO/GAPW_all_electron       largest difference of the 7 predicted results 0.0009   Q_A 1.644 1.916
+cases/CaO/GAPW                   largest difference of the 7 predicted results 0.0004   Q_A -1.298 -1.298 -1.298 -1.298 0.087 0.087 0.087 0.087
+cases/CaO/GAPW_all_electron      largest difference of the 7 predicted results 0.0002   Q_A 8.614 8.614 8.614 8.614 1.938 1.938 1.938 1.938
+cases/H2O/GAPW                   largest difference of the 7 predicted results 0.0061   Q_A 0.083 0.016 0.016
+cases/H2O/GAPW_all_electron      largest difference of the 7 predicted results 0.0012   Q_A 1.926 0.012 0.012
+cases/H2O_ghost/GAPW             largest difference of the 7 predicted results 0.0067   Q_A 0.083 0.016 0.016
+cases/H2O_ghost/GAPW_all_electron largest difference of the 7 predicted results 0.0156   Q_A 1.925 0.011 0.011
+cases/LiF/GAPW                   largest difference of the 7 predicted results 0.0004   Q_A 0.774 0.801
+cases/LiF/GAPW_all_electron      largest difference of the 7 predicted results 0.0018   Q_A 0.556 3.161
+cases/MgO/GAPW                   largest difference of the 7 predicted results 0.0012   Q_A 3.605 3.605 3.605 3.605 0.090 0.090 0.090 0.090
+cases/MgO/GAPW_all_electron      largest difference of the 7 predicted results 0.0006   Q_A 4.398 4.398 4.398 4.398 1.936 1.936 1.936 1.936
+cases/NaCl/GAPW                  largest difference of the 7 predicted results 0.0023   Q_A 2.551 2.551 2.551 2.551 0.000 0.000 0.000 0.000
+cases/NaCl/GAPW_all_electron     largest difference of the 7 predicted results 0.0006   Q_A 4.389 4.389 4.389 4.389 8.469 8.469 8.469 8.469
+cases/OH_radical/GAPW            largest difference of the 7 predicted results 0.0038   Q_A 0.074 0.015
+cases/OH_radical/GAPW_all_electron largest difference of the 7 predicted results 0.0014   Q_A 1.914 0.012
+cases/formamide/GAPW             largest difference of the 7 predicted results 0.0050   Q_A 0.034 0.083 0.078 0.016 0.015 0.016
+cases/formamide/GAPW_all_electron largest difference of the 7 predicted results 0.0044   Q_A 1.642 1.921 1.929 0.012 0.012 0.011
